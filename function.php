@@ -89,7 +89,7 @@ function addQuestion($userId, $question)
 {
     // DB接続
     $db = Connect();
-    // 登録時点の日時を取得し、質問をDBに登録する。
+    // 質問登録時点の日時を取得し、質問をDBに登録する。
 
 }    
 
