@@ -82,7 +82,26 @@ function getQuestion()
     // DB接続
     $db = Connect();
     // 質問表示に必要な情報を日付の新しい順、質問番号順に取得する。
+try {
+    $stmt = $db->prepare("SELECT * FROM question WHERE deleteFlg = 0 ORDER BY date DESC, id ASC");
 
+      // クエリ実行
+      $stmt->execute();
+
+      while($row = $stmt->fetch()): 
+        // ユーザが存在していたら、セッションにユーザIDをセット
+        $question = $row;
+      endwhile; 
+
+      if (count($question) != 0) {
+        return $question;           //質問テーブルをreturn
+      } else {
+        return false;               //データが無い時はfalse
+      }
+      
+    } catch (PDOException $e) {
+    exit('エラー：' . $e->getMessage());
+    }
 }    
 
 function addQuestion($userId, $question)
@@ -98,7 +117,28 @@ function deleteQuestion($questionId)
     // DB接続
     $db = Connect();
     // 質問IDに紐つく回答もDBから論理削除する
+try {
+    $stmt = $db->prepare("SELECT * FROM question INNER JOIN answer ON question.id = answer.questionid WHERE answer.deleteFlg = 0");
 
+      // クエリ実行
+      $stmt->execute();
+
+      while($row = $stmt->fetch()): 
+        // ユーザが存在していたら、セッションにユーザIDをセット
+        $question = $row;
+      endwhile; 
+
+      // 質問テーブルと回答テーブルの削除フラグを更新する
+      
+      if (count($question) != 0) {
+        return $question;           //質問テーブルをreturn
+      } else {
+        return false;               //データが無い時はfalse
+      }
+      
+    } catch (PDOException $e) {
+    exit('エラー：' . $e->getMessage());
+    }
 }
 
 function getQuestionById($questionId)
