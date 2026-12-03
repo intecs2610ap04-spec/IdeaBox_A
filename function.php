@@ -75,6 +75,22 @@ function addUser($vewName, $userId, $UserPw)
     $db = Connect();
     // 引数を基に利用者情報をDBに登録する。
 
+}
+
+function getQuestion()
+{
+    // DB接続
+    $db = Connect();
+    // 質問表示に必要な情報を日付の新しい順、質問番号順に取得する。
+
+}    
+
+function addQuestion($userId, $question)
+{
+    // DB接続
+    $db = Connect();
+    // 登録時点の日時を取得し、質問をDBに登録する。
+
 }    
 
 function deleteQuestion($questionId)
@@ -84,6 +100,14 @@ function deleteQuestion($questionId)
     // 質問IDに紐つく回答もDBから論理削除する
 
 }
+
+function getQuestionById($questionId)
+{
+    // DB接続
+    $db = Connect();
+    // 質問IDに紐づく質問情報を取得する。
+
+}    
 
 function getAnswersByQuestionId($questionId)
 {
