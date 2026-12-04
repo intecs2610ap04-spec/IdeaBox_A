@@ -54,12 +54,18 @@ function getUser($userId, $UserPw)
   }
 }
 
-function addUser($vewName, $userId, $UserPw)
+function addUser($viewName, $userId, $UserPw)
 {
-  // DB接続
-  $db = Connect();
-  // 引数を基に利用者情報をDBに登録する。
+    // DB接続
+    $db = Connect();
+    // 引数を基に利用者情報をDBに登録する。
+        $insertsql = 'INSERT INTO user (name, loginld, password) VALUES (:viewName, :userId, :UsePw)';
+        $stmt = $db->prepare($insertsql);
 
+        $stmt->bindParam(':viewName', $viewName, PDO::PARAM_STR);
+        $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
+        $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
+        $stmt->execute();
 }
 
 function getQuestion()
