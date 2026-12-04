@@ -1,11 +1,11 @@
 <?php
 function Connect()
 {
-    // PDOインスタンスを生成する
-    $dsn = 'mysql:host=localhost;dbname=ideastok;charset=utf8';
-    $user = 'root';
-    $password = 'pass';
-    try {
+  // PDOインスタンスを生成する
+  $dsn = 'mysql:host=localhost;dbname=ideastok;charset=utf8';
+  $user = 'root';
+  $password = 'pass';
+  try {
     //PDOインスタンスの作成　（ＤＢへの接続）
     $db = new PDO($dsn, $user, $password);
     //DB操作するうえでの設定　 setAttribute機能（メソッド）を実行
@@ -13,180 +13,160 @@ function Connect()
     return $db;
   } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
-}
+  }
 }
 
 function isUser($userId, $UserPw)
 {
-    // DB接続
-    $db = Connect();
-    // DBに登録されているユーザーか確認する。
-    try {
+  // DB接続
+  $db = Connect();
+  // DBに登録されているユーザーか確認する。
+  try {
     $stmt = $db->prepare("SELECT * FROM user WHERE loginId=:userId AND password=:UserPw");
-      // パラメータ割り当て
-      $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
-      $stmt->bindValue(':UserPw', $UserPw, PDO::PARAM_STR);
-
-      // クエリ実行
-      $stmt->execute();
-
-      if ($row = $stmt->fetch()){
-        // ユーザが存在していたら、セッションにユーザIDをセット
-        $_SESSION['id'] = $row['id'];
-      } else {
-        header('Location: index.php');
-        exit();
-      }
-    } catch (PDOException $e) {
+    // パラメータ割り当て
+    $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
+    $stmt->bindParam(':UserPw', $UserPw, PDO::PARAM_STR);
+    // クエリ実行
+    $stmt->execute();
+    // ユーザーが存在すれば true、存在しなければ falseを返す
+    return $stmt->fetch() !== false;
+  } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
-    }
+  }
 }
 
 function getUser($userId, $UserPw)
 {
-    // DB接続
-    $db = Connect();
-    // ログインID、パスワードを基にDBに登録されているユーザー情報を取得し、連想配列で返却する。
-try {
+  // DB接続
+  $db = Connect();
+  // ログインID、パスワードを基にDBに登録されているユーザー情報を取得し、連想配列で返却する。
+  try {
     $stmt = $db->prepare("SELECT * FROM user WHERE loginId=:userId AND password=:UserPw");
-      // パラメータ割り当て
-      $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
-      $stmt->bindValue(':UserPw', $UserPw, PDO::PARAM_STR);
-
-      // クエリ実行
-      $stmt->execute();
-
-      if ($row = $stmt->fetch()){
-        // ユーザが存在していたら、セッションにユーザIDをセット
-        return $row;
-        exit();
-      } else {
-        return false;
-        exit();
-      }
-    } catch (PDOException $e) {
+    // パラメータ割り当て
+    $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
+    $stmt->bindParam(':UserPw', $UserPw, PDO::PARAM_STR);
+    // クエリ実行
+    $stmt->execute();
+    // 行があれば連想配列、無ければ fetch() がfalseを返す (FETCH_ASSOCは連想配列を明示)
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+  } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
-    }
+  }
 }
 
 function addUser($vewName, $userId, $UserPw)
 {
-    // DB接続
-    $db = Connect();
-    // 引数を基に利用者情報をDBに登録する。
+  // DB接続
+  $db = Connect();
+  // 引数を基に利用者情報をDBに登録する。
 
 }
 
 function getQuestion()
 {
-    // DB接続
-    $db = Connect();
-    // 質問表示に必要な情報を日付の新しい順、質問番号順に取得する。
-try {
+  // DB接続
+  $db = Connect();
+  // 質問表示に必要な情報を日付の新しい順、質問番号順に取得する。
+  try {
     $stmt = $db->prepare("SELECT * FROM question WHERE deleteFlg = 0 ORDER BY date DESC, id ASC");
-
-      // クエリ実行
-      $stmt->execute();
-
-      while($row = $stmt->fetch()): 
-        // ユーザが存在していたら、セッションにユーザIDをセット
-        $question = $row;
-      endwhile; 
-
-      if (count($question) != 0) {
-        return $question;           //質問テーブルをreturn
-      } else {
-        return false;               //データが無い時はfalse
-      }
-      
-    } catch (PDOException $e) {
+    // クエリ実行
+    $stmt->execute();
+    // 行があれば二次元連想配列、無ければ fetch() がfalseを返す (FETCH_ASSOCは連想配列を明示)
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
-    }
-}    
+  }
+}
 
 function addQuestion($userId, $question)
 {
-    // DB接続
-    $db = Connect();
-    // 質問登録時点の日時を取得し、質問をDBに登録する。
+  // DB接続
+  $db = Connect();
+  // 質問登録時点の日時を取得し、質問をDBに登録する。
 
-}    
+}
 
 function deleteQuestion($questionId)
 {
-    // DB接続
-    $db = Connect();
-    // 質問IDに紐つく回答もDBから論理削除する
-try {
-    $stmt = $db->prepare("SELECT * FROM question INNER JOIN answer ON question.id = answer.questionid WHERE answer.deleteFlg = 0");
+  // DB接続
+  $db = Connect();
+  // 質問IDに紐つく回答もDBから論理削除する
+    try {
+        $db->beginTransaction();   // ここから2つの更新を1まとまりに（排他制御）
 
-      // クエリ実行
-      $stmt->execute();
+        // 質問テーブルの論理削除(deleteFlg ← 1)
+        $stmt = $db->prepare("UPDATE question SET deleteFlg = 1 WHERE id = :questionId");
+        $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+        $stmt->execute();
 
-      while($row = $stmt->fetch()): 
-        // ユーザが存在していたら、セッションにユーザIDをセット
-        $question = $row;
-      endwhile; 
+        // 紐づく回答全件論理削除（0件でもエラーにならない）
+        $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE questionId = :questionId");
+        $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+        $stmt->execute();
 
-      // 質問テーブルと回答テーブルの削除フラグを更新する
-      
-      if (count($question) != 0) {
-        return $question;           //質問テーブルをreturn
-      } else {
-        return false;               //データが無い時はfalse
-      }
-      
+        $db->commit();    // 更新の反映（排他制御の終了）
+        return true;
     } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+        $db->rollBack();          // 途中失敗なら全部取り消し（ロールバック処理）
+        return false;
     }
 }
 
 function getQuestionById($questionId)
 {
-    // DB接続
-    $db = Connect();
-    // 質問IDに紐づく質問情報を取得する。
+  // DB接続
+  $db = Connect();
+  // 質問IDに紐づく質問情報を取得する。
+    try {
+        $stmt = $db->prepare("SELECT question, date FROM question WHERE id = :Qid");
+        $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
+        $stmt->execute();
 
-}    
+        // 存在すれば連想配列を返す。無ければ fetch() が false を返す
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        exit('エラー：' . $e->getMessage());
+    }
+}
 
 function getAnswersByQuestionId($questionId)
 {
-    // DB接続
-    $db = Connect();
-    // 質問IDに紐つく回答情報を取得する。
-    // 表示項目に留意する
-    // 日付の新しい順、回答番号順を意識する
+  // DB接続
+  $db = Connect();
+  // 質問IDに紐つく回答情報を取得する。
+  // 表示項目に留意する
+  // 日付の新しい順、回答番号順を意識する
 
 }
 
 function addAnswer($userId, $questionid, $answer)
 {
-    // DB接続
-    $db = Connect();
-    // 登録時点の日時を取得し、回答をDBに登録する
+  // DB接続
+  $db = Connect();
+  // 登録時点の日時を取得し、回答をDBに登録する
 
 }
 
 function updateQuestion($questionId, $question)
 {
-    // DB接続
-    $db = Connect();
-    // 質問IDに紐づく質問内容をDBで更新する
+  // DB接続
+  $db = Connect();
+  // 質問IDに紐づく質問内容をDBで更新する
 
 }
 
 function getAnswers($questionId)
 {
-    // DB接続
-    $db = Connect();
-    // 質問IDに紐づく回答一覧をDBから取得する
+  // DB接続
+  $db = Connect();
+  // 質問IDに紐づく回答一覧をDBから取得する
 
 }
 
 function deleteAnswer($answerId)
 {
-    // DB接続
-    $db = Connect();
-    // 回答IDに紐つく回答をDBから論理削除する
+  // DB接続
+  $db = Connect();
+  // 回答IDに紐つく回答をDBから論理削除する
 
 }
