@@ -1,6 +1,6 @@
 <?php
 session_start();               // セッション開始
-include 'function.php';        // 関数の読み込み
+include 'includes/function.php';        // 関数の読み込み
 // 質問一覧を表示するための情報を読み込む
 if (getQuestion() == true) {
   $question = getQuestion();          // 二次元連想配列にセット
@@ -17,7 +17,7 @@ if (getQuestion() == true) {
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/questions_style.css">
 </head>
-<?php include 'includes/header.php'; ?>            /* ヘッダーの読み込み */ 
+<?php include 'includes/header.php'; ?>            <!-- ヘッダーの読み込み --> 
 <body>
   
 </body>
