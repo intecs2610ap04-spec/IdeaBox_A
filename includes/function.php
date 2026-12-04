@@ -92,14 +92,14 @@ function deleteQuestion($questionId)
   $db = Connect();
   // 質問IDに紐つく回答もDBから論理削除する
     try {
-        $db->beginTransaction();   // ここから2つの更新を1まとまりに（排他制御）
+        $db->beginTransaction();   // ここから2つの更新を1まとまりにする（排他制御）
 
         // 質問テーブルの論理削除(deleteFlg ← 1)
         $stmt = $db->prepare("UPDATE question SET deleteFlg = 1 WHERE id = :questionId");
         $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
         $stmt->execute();
 
-        // 紐づく回答全件論理削除（0件でもエラーにならない）
+        // 紐づく回答全件論理削除(deleteFlg ← 1)（0件でもエラーにならない）
         $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE questionId = :questionId");
         $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
         $stmt->execute();
