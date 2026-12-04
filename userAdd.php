@@ -1,6 +1,6 @@
 <?php
 $err  = '';
-$page = $_POST['page'] ?? $_GET['page'] ?? '';
+$page = $_POST['page'] ?? '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $viewName = $_POST['viewName'] ?? '';
@@ -8,8 +8,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $UserPw   = $_POST['pass'] ?? '';
 
     if ($viewName === '' || $userId === '' || $UserPw === '') {
+    //値と型の一致
         $err = '表示名・ユーザーID・パスワードをすべて入力してください。';
     } else {
+     //エラー処理（addUser関数を使用）
         try {
             $db = new PDO($viewName, $userId, $UserPw, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -41,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <?php include('./includes/header.php'); ?>
 
-    <!--登録-->
+    <!--登録者入力画面-->
     <h1>利用者登録</h1>
     <form action="userAdd.php" method="POST">
         <div class="form-row">
@@ -72,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </form>
 
-     <!--戻る-->
+     <!--戻る操作-->
      <form action="index.php" method="GET">
         <input type="hidden" name="page" value="<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>">
         <div class="btn-area">
