@@ -2,7 +2,7 @@
 function Connect()
 {
   // PDOインスタンスを生成する
-  $dsn = 'mysql:host=localhost;dbname=ideastok;charset=utf8';
+  $dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8';
   $user = 'root';
   $password = 'pass';
   try {
