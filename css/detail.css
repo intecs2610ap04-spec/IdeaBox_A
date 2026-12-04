@@ -1,0 +1,7 @@
+.flex-colmn {
+    display: flex;
+    flex-direction: colmn;
+}
+.detail-container {
+    width: 80%;
+}

@@ -1,5 +1,5 @@
 <nav>
-    <a href="../questions.php">アイデア倉庫</a>
+    <a href="../questions.php"><h1>アイデア倉庫</h1></a>
     <div>
         <?php if (basename($_SERVER['SCRIPT_NAME']) === 'questions.php'): ?>
             <form action="../questionInput.php" method="get">
