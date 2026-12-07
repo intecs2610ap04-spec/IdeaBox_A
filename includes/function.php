@@ -86,12 +86,33 @@ function getQuestion()
   }
 }
 
-function addQuestion($userId, $question)
+function addQuestion(int $userId, string $question): bool
 {
-  // DB接続
-  $db = Connect();
-  // 質問登録時点の日時を取得し、質問をDBに登録する。
+    // DB接続
+    $db = Connect();
 
+    // 質問登録時点の日時を取得
+    $createdAt = date('Y-m-d H:i:s');
+
+    // 質問をDBに登録
+    $sql = "INSERT INTO questions (user_id, question, created_at)
+            VALUES (:user_id, :question, :created_at)";
+
+    try {
+        $stmt = $db->prepare($sql);
+
+        $result = $stmt->execute([
+            ':user_id' => $userId,
+            ':question' => $question,
+            ':created_at' => $createdAt
+        ]);
+
+        // 登録成功ならtrue、失敗ならfalse
+        return $result;
+
+    } catch (PDOException $e) {
+        return false;
+    }
 }
 
 function deleteQuestion($questionId)
