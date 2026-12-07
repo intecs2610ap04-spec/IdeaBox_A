@@ -161,12 +161,23 @@ function getQuestionById($questionId)
 
 function getAnswersByQuestionId($questionId)
 {
+  // ★川波担当
   // DB接続
   $db = Connect();
   // 質問IDに紐つく回答情報を取得する。
   // 表示項目に留意する
   // 日付の新しい順、回答番号順を意識する
+  try {
+    $stmt = $db->prepare("SELECT answer.id, answer.userId, user.name, answer.answer, answer.date FROM answer 
+    INNER JOIN user ON answer.userId = user.id WHERE questionId = :Qid ORDER BY date DESC , id ASC");
+    $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
+    $stmt->execute();
 
+    // 存在すれば配列の中に連想配列の形で返す。無ければ fetchAll() が false を返す
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  } catch (PDOException $e) {
+    exit('エラー：' . $e->getMessage());
+  }
 }
 
 function addAnswer($userId, $questionid, $answer)
@@ -187,6 +198,7 @@ function updateQuestion($questionId, $question)
 
 function getAnswers($questionId)
 {
+  // ★川波担当
   // DB接続
   $db = Connect();
   // 質問IDに紐づく回答一覧をDBから取得する
@@ -195,6 +207,7 @@ function getAnswers($questionId)
 
 function deleteAnswer($answerId)
 {
+  // ★川波担当
   // DB接続
   $db = Connect();
   // 回答IDに紐つく回答をDBから論理削除する

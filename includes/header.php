@@ -1,3 +1,10 @@
+<?php
+    // if(isset($_POST['logout'])) {
+    //     // ログアウトボタンクリック時
+    //     unset($_SESSION['userId']);
+    // }
+    // header('Location: login.php');
+?>
 <nav>
     <a href="../questions.php"><h1>アイデア倉庫</h1></a>
     <div>

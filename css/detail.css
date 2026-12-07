@@ -4,4 +4,18 @@
 }
 .detail-container {
     width: 80%;
+    .question {
+        border: 1px solid black;
+        padding: 10px;
+    }
+    .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-left: 20px;
+        .answer {
+            border: 1px solid black;
+            padding: 10px;
+        }
+    }
 }
