@@ -10,3 +10,7 @@ INSERT INTO question(userId, question, date) VALUES
 
 INSERT INTO answer(questionId, userId, answer, date) VALUES
 (1, 3, '回答テキスト', '2026-12-03 16:00:00');
+INSERT INTO answer(questionId, userId, answer, date) VALUES
+(1, 3, '回答テキスト2', '2026-12-03 17:00:00');
+INSERT INTO answer(questionId, userId, answer, date) VALUES
+(1, 4, '回答テキスト3', '2026-12-03 16:30:00');

@@ -147,7 +147,8 @@ function getAnswersByQuestionId($questionId)
   // 表示項目に留意する
   // 日付の新しい順、回答番号順を意識する
   try {
-    $stmt = $db->prepare("SELECT * FROM question WHERE questionId = :Qid ORDER BY date DESC");
+    $stmt = $db->prepare("SELECT answer.id, answer.userId, user.name, answer.answer, answer.date FROM answer 
+    INNER JOIN user ON answer.userId = user.id WHERE questionId = :Qid ORDER BY date DESC , id ASC");
     $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
     $stmt->execute();
 
