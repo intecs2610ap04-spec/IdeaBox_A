@@ -1,0 +1,11 @@
+.err_msg {
+color: red;
+}
+
+.button {
+    display: flex;
+    flex-direction: row;
+    padding: 10px 10%;
+    justify-content: space-between;
+    background-color: #b6b6b6;
+}
