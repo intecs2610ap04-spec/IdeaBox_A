@@ -1,0 +1,45 @@
+/* 質問編集画面 */
+
+/* 見出し */
+h2 {
+    text-align: center;
+    margin: 40px 0 20px;
+}
+
+/* 質問入力欄 */
+textarea {
+    width: 500px;
+    max-width: 90%;
+    height: 180px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+/* フォーム */
+form {
+    text-align: center;
+    margin: 20px auto;
+}
+
+/* ボタン */
+button {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4a90e2;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #357abd;
+}
+
+/* メッセージ */
+p {
+    text-align: center;
+}
