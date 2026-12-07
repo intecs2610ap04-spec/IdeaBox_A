@@ -1,4 +1,3 @@
-
 <?php
 $err = "";
 $message = "";
@@ -32,23 +31,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <title>アイデア倉庫</title>
+
+    <!-- CSS読み込み -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/questionInput.css">
 </head>
+
 <body>
 
+    <!-- 共通ヘッダー -->
     <?php include('../includes/header.php'); ?>
 
     <h2>質問を投稿する</h2>
 
     <!-- エラーメッセージ -->
-    <p style="color:red;">
-        <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
-    </p>
+    <?php if ($err !== ""): ?>
+        <p style="color:red;">
+            <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
+        </p>
+    <?php endif; ?>
 
     <!-- 成功メッセージ -->
-    <p style="color:green;">
-        <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
-    </p>
+    <?php if ($message !== ""): ?>
+        <p style="color:green;">
+            <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
+        </p>
+    <?php endif; ?>
 
     <!-- 質問入力フォーム -->
     <form action="questionInput.php" method="POST">
