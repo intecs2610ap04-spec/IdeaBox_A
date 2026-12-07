@@ -1,92 +1,73 @@
 <?php
-    include 'includes/function.php';
-    session_start();  //セッション開始
-    $page = "index.php";
-    $err = "";
-    if(isset($_GET['page'])){
-        $page = $_GET['page'];
+include 'includes/function.php';
+session_start();  //セッション開始
+$err = "";
+if (empty($_SESSION['page'])) {
+    $_SESSION['page'] = "questions.php";
+}
+if (!empty($_GET['page'])) {
+    $_SESSION['page'] = $_GET['page'];
+}
+
+// POST送信された時の処理
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (isset($_POST['userId'], $_POST['userPw'])) {
+        // ログイン時
+        $userId = $_POST['userId'];
+        $userPw = $_POST['userPw'];
+
+        if (isUser($userId, $userPw)) {
+            $user = getUser($userId, $userPw);
+            $_SESSION['userId'] = $user['id'];
+            $page = $_SESSION['page'];
+            unset($_SESSION['page']);
+            header('Location: ' . $page);
+            exit();
+        } else {
+            $err = "ユーザーIDまたはパスワードが違います。";
+        }
     }
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST')
-    $userId = $_POST['userId'];
-    $userPw = $_POST['userPw'];
-
-    if(isUser($userId, $userPw)==true){
-        $page = $_GET['page'];
+    
+    if (isset($_POST['logout'])) {
+        // ログアウトボタンクリック時
+        unset($_SESSION['userId']);
+        header('Location: index.php');
         exit();
-    }else{
-        $err = "ユーザーIDまたはパスワードが違います。";
     }
+}
+
+
 ?>
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
+
 <head>
-    <title>アイデア倉庫</title>
-    <link rel="stylesheet" HREF="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
-    <style type="text/css">
-    form{
-        width: 100%;
-        max-width:600px;
-        padding: 15px;
-        margin-right: auto;
-    }
-    #name {
-        margin-bottom: -1px;
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-    }
-    #password {
-        margin-bottom: -1px;
-        border-top-right-radius: 0;
-        border-top-left-radius: 0;
-    }
-    .form-row{
-        display:flex;
-            /* 横並びに表示 */
-        align-items:flex-stgart;
-        margin-bottom:10px;
-    }
-    .form-row label{
-        width:80px; 
-        margin-right:20px;
-    }
-    .form-row input.form-control{
-        width:150px;;
-    }
-
-    .button-area{
-        display:flex;
-        flex-direction:column;
-        margin-left:15px;
-        margin-top:0;
-    }
-    .button-area .btn{
-    width:100px;
-    height:38px;
-    margin-bottom:5px;
-    }
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン画面</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- <link rel="stylesheet" href="./css/index.css"> -->
 </head>
+
 <body>
     <?php include('includes/header.php'); ?>
-    <main role="main" class="container" style="padding:60px 15px 0">
     <div>
+        <?php if (!empty($err)): ?>
+            <!-- エラーメッセージの中身がある場合 -->
+            <p><?php echo $err; ?></p>
+        <?php endif ?>
         <form action="index.php" method="post">
-        <div class="form-row">
             <label for="name">ユーザーID</label>
-            <input type="text" id="name" name="userId" class="form-control">
-        </div>
-        <div class="form-row">
+            <input type="text" id="name" name="userId">
             <label for="password">パスワード</label>
-            <input type="password" id="password" name="userPw" class="form-control">
-            <div class="button-area">
-                <input type="submit" class="btn btn-primary" value="ログイン">
-                <a href="userAdd.php?page=<?php echo $page; ?>"class="btn btn-primary">新規登録</a>
-            </div>
-        </div>
+            <input type="password" id="password" name="userPw">
+            <input type="submit" value="ログイン">
+        </form>
+        <form action="userAdd.php" method="get">
+            <input type="hidden" name="page" value="<?php echo htmlspecialchars($_SESSION['page'], ENT_QUOTES, 'UTF-8'); ?>">
+            <input type="submit" value="新規登録">
         </form>
     </div>
-    </main>
 </body>
+
+</html>
