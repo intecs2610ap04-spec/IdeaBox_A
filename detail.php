@@ -1,6 +1,6 @@
 <?php
 session_start();
-$_SESSION['id']=1;
+$_SESSION['userId']=1;
 ?>
 <!DOCTYPE html>
 <html lang="en">
