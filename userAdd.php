@@ -1,6 +1,6 @@
 <?php
 session_start();
-    include './includes/function.php'; //関数の読み込み
+include './includes/function.php'; //関数の読み込み
 
 $err  = '';
 $page = $_POST['page'] ?? '';
@@ -17,13 +17,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($viewName === '' || $userId === '' || $UserPw === '') {
         $err = '表示名・ユーザーID・パスワードをすべて入力してください。'; //エラーメッセージ
     } else {
-     //エラー処理（addUser関数を使用）
+        //エラー処理（addUser関数を使用）
         try {
-           
+
             if (addUser($viewName, $userId, $UserPw)) {
                 header('Location: questions.php');
                 exit;
-            } else {
+             } else if (getUser($userId, $UserPw)){
                 $err = '登録に失敗しました。ユーザーIDとパスワードの組み合わせが既に登録されている可能性があります。'; //エラーメッセージ
             }
         } catch (PDOException $e) {
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-    <?php 
+    <?php
     include('./includes/header.php'); ?>
 
     <!--登録者入力画面-->
@@ -65,23 +65,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="password" id="pass" name="pass" value="">
         </div>
 
-        <input type="hidden" name="page" value="$page">
+        <input type="hidden" name="page" value="<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>">
 
-            <div>
-                <input type="submit" value="登録">
+        <div>
+            <input type="submit" value="登録">
 
-                <?php if ($err !== ''){
-                   echo $err;} ?>
-            </div>
+            <?php if ($err !== '') {
+                echo $err;
+            } ?>
+        </div>
     </form>
 
-     <!--戻る操作-->
-     <form action="index.php" method="GET">
-         <input type="hidden" name="page" value="<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>">
-            <div>
-                <input type="submit" value="戻る">
-            </div>
-     </form>
+    <!--戻る操作-->
+    <form action="index.php" method="GET">
+        <input type="hidden" name="page" value="<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>">
+        <div>
+            <input type="submit" value="戻る">
+        </div>
+    </form>
 </body>
 
 </html>
