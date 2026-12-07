@@ -10,9 +10,9 @@
     $err = "";
 
     $userId = $_POST['userId'];
-    $userPw = $_POST['userPw'];
+    $userPw = $_POST['userPw'];
 
-    if(isUser($userId, $UserPw)==true){
+    if(isUser($userId, $userPw)==true){
         $page = $_GET['page'];
         exit();
     }else{
