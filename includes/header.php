@@ -7,7 +7,7 @@
                 <input type="submit" value="質問">
             </form>
         <?php endif; ?>
-        <?php if (isset($_SESSION['id'])): ?>
+        <?php if (isset($_SESSION['userId'])): ?>
             <form action="../index.php" method="post">
                 <input type="submit" name="logout" value="ログアウト">
             </form>
