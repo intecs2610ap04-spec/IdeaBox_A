@@ -74,7 +74,9 @@ function getQuestion()
   $db = Connect();
   // 質問表示に必要な情報を日付の新しい順、質問番号順に取得する。
   try {
-    $stmt = $db->prepare("SELECT * FROM question WHERE deleteFlg = 0 ORDER BY date DESC, id ASC");
+    $stmt = $db->prepare("SELECT question.id, question.userId, user.name, question.question, question.date FROM question 
+    INNER JOIN user ON question.userId = user.id 
+    WHERE question.deleteFlg = 0 ORDER BY question.date DESC, question.id ASC");
     // クエリ実行
     $stmt->execute();
     // 行があれば二次元連想配列、無ければ fetch() がfalseを返す (FETCH_ASSOCは連想配列を明示)
@@ -124,7 +126,8 @@ function getQuestionById($questionId)
   $db = Connect();
   // 質問IDに紐づく質問情報を取得する。
     try {
-        $stmt = $db->prepare("SELECT question, date FROM question WHERE id = :Qid");
+        $stmt = $db->prepare("SELECT question.id, user.name, question.question, question.date FROM question 
+        INNER JOIN user ON question.userId = user.id WHERE question.id = :Qid");
         $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
         $stmt->execute();
 
