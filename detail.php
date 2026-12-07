@@ -1,4 +1,5 @@
 <?php
+include './includes/function.php';
 session_start();
 $_SESSION['userId']=1;
 ?>

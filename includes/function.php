@@ -150,6 +150,9 @@ function getAnswersByQuestionId($questionId)
     $stmt = $db->prepare("SELECT * FROM question WHERE questionId = :Qid ORDER BY date DESC");
     $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
     $stmt->execute();
+
+    // 存在すれば配列の中に連想配列の形で返す。無ければ fetchAll() が false を返す
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
   } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
   }
