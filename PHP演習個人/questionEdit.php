@@ -1,4 +1,3 @@
-
 <?php
 $err = "";
 $message = "";
@@ -12,6 +11,7 @@ $questionText = $_POST["questionText"] ?? "";
 // 編集ボタンが押された場合
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
+    // 質問内容の前後の空白を削除
     $questionText = trim($questionText);
 
     // 質問IDチェック
@@ -41,53 +41,69 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <title>アイデア倉庫</title>
+
+    <!-- CSS読み込み -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/questionEdit.css">
 </head>
+
 <body>
 
-<?php include('../includes/header.php'); ?>
+    <!-- 共通ヘッダー -->
+    <?php include('../includes/header.php'); ?>
 
-<h2>質問を編集する</h2>
+    <h2>質問を編集する</h2>
 
-<p style="color:red;">
-    <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
-</p>
+    <!-- エラーメッセージ -->
+    <?php if ($err !== ""): ?>
+        <p style="color:red;">
+            <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
+        </p>
+    <?php endif; ?>
 
-<p style="color:green;">
-    <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
-</p>
+    <!-- 成功メッセージ -->
+    <?php if ($message !== ""): ?>
+        <p style="color:green;">
+            <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
+        </p>
+    <?php endif; ?>
 
-<form action="questionEdit.php" method="POST">
+    <!-- 質問編集フォーム -->
+    <form action="questionEdit.php" method="POST">
 
-    <input
-        type="hidden"
-        name="questionId"
-        value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
-    >
+        <input
+            type="hidden"
+            name="questionId"
+            value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
+        >
 
-    <textarea
-        name="questionText"
-        rows="8"
-        cols="50"
-        maxlength="256"
-        placeholder="質問を入力してください"
-        required
-    ><?php echo htmlspecialchars($questionText, ENT_QUOTES, 'UTF-8'); ?></textarea>
+        <textarea
+            name="questionText"
+            rows="8"
+            cols="50"
+            maxlength="256"
+            placeholder="質問を入力してください"
+            required
+        ><?php echo htmlspecialchars($questionText, ENT_QUOTES, 'UTF-8'); ?></textarea>
 
-    <br><br>
+        <br><br>
 
-    <button type="submit">編集</button>
+        <button type="submit">編集</button>
 
-</form>
+    </form>
 
-<form action="detail.php" method="GET">
-    <input
-        type="hidden"
-        name="questionId"
-        value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
-    >
-    <button type="submit">戻る</button>
-</form>
+    <!-- 詳細画面に戻る -->
+    <form action="detail.php" method="GET">
+
+        <input
+            type="hidden"
+            name="questionId"
+            value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
+        >
+
+        <button type="submit">戻る</button>
+
+    </form>
 
 </body>
 </html>
