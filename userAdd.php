@@ -39,8 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>利用者登録画面</title>
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/userAdd_style.css">
+    <link rel="stylesheet" href="css./style.css">
+    <link rel="stylesheet" href="css./userAdd_style.css">
 </head>
 
 <body>
