@@ -1,21 +1,26 @@
 <?php
 include 'includes/function.php';
 session_start();
-$page = "";
+$page = "questions.php";
 $err = "";
 
-if (isset($_SESSION['id'])) {
-    header("Location:" . $_GET['page']);
+if (isset($_SESSION['userId'])) {
+    // header("Location:" . $_GET['page']);
+    //確認
+    $page = $_GET['page'];
+    header("Location:".$page);
     exit();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['userPw'])) {
     $userId = $_POST['userId'];
     $userPw = $_POST['userPw'];
-    if (isUser($userId, $userPw) == true) {
-        $userId = $_SESSION['userId'] ?? ''; 
-        $$userPw = $_SESSION['$uerPw'] ?? ''; 
-        header("Location:" . $page);
+    if (isUser($userId, $userPw)) {
+        $user = getUser($userId, $userPw);
+        //確認
+        $_SESSION['userId'] = $user['id'];
+        // $userPw = $_SESSION['$uerPw'] ?? ''; 
+        header("Location:questions.php");
         exit();
     } else {
         $err = "ユーザーIDまたはパスワードが違います。";
