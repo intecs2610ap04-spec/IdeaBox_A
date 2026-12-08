@@ -59,14 +59,19 @@ function addUser($viewName, $userId, $UserPw)
     // DB接続
     $db = Connect();
     // 引数を基に利用者情報をDBに登録する。
+    try{
         $insertsql = 'INSERT INTO user (loginId, password, name) VALUES (:userId, :UserPw, :viewName)';
         $stmt = $db->prepare($insertsql);
 
         $stmt->bindParam(':viewName', $viewName, PDO::PARAM_STR);
         $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
-        //パスワードを暗号化する場合「password_hash($UserPw, PASSWORD_DEFAULT)」に変更
         $stmt->bindValue(':UserPw', $UserPw, PDO::PARAM_STR);
+        //パスワードを暗号化する場合「$stmt->bindValue(':UserPw',password_hash($UserPw, PASSWORD_DEFAULT),PDO::PARAM_STR;」に変更
         return $stmt->execute();
+    }catch (PDOException $e){
+      //登録できなかったため false を返す
+      return false;
+    }
 }
 
 function getQuestion()

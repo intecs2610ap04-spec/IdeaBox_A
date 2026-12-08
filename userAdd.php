@@ -17,12 +17,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($viewName === '' || $userId === '' || $UserPw === '') {
         $err = '表示名・ユーザーID・パスワードをすべて入力してください。'; //エラーメッセージ
     } else {
-        //エラー処理（addUser関数を使用）
+        //エラー処理
         try {
 
             if (addUser($viewName, $userId, $UserPw)) {
                 header('Location: questions.php');
-                exit;
              } else if (getUser($userId, $UserPw)){
                 $err = '登録に失敗しました。ユーザーIDとパスワードの組み合わせが既に登録されている可能性があります。'; //エラーメッセージ
             }
@@ -39,8 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>利用者登録画面</title>
-    <link rel="stylesheet" href="css./style.css">
-    <link rel="stylesheet" href="css./userAdd_style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/userAdd_style.css">
 </head>
 
 <body>
@@ -69,10 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div>
             <input type="submit" value="登録">
-
-            <?php if ($err !== '') {
-                echo $err;
-            } ?>
+            <span class='err_msg'> <?php if ($err !== '') { echo $err; } ?></span>
         </div>
     </form>
 
