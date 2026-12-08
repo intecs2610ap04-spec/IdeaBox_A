@@ -34,7 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['que
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/questions_style.css">
 </head>
-<?php $_SESSION['userId'] = 1; ?> <!-- id に　1をセット（テスト用) -->
+<?php
+// $_SESSION['userId'] = 1;
+?> <!-- id に　1をセット（テスト用) -->
 <?php include 'includes/header.php'; ?> <!-- ヘッダーの読み込み -->
 
 <body>

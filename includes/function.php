@@ -211,11 +211,19 @@ function updateQuestion(int $questionId, string $question): bool
 
 function getAnswers($questionId)
 {
-  // ★川波担当
+  // ★川波担当7
   // DB接続
   $db = Connect();
   // 質問IDに紐づく回答一覧をDBから取得する
-
+  try {
+    $stmt = $db->prepare("SELECT answer.id, answer.userId, user.name, answer.answer, answer.date FROM answer 
+    INNER JOIN user ON answer.userId = user.id WHERE questionId = :Qid ORDER BY date DESC , id ASC");
+    $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+  } catch (PDOException $e) {
+    exit('エラー：' . $e->getMessage());
+  }
 }
 
 function deleteAnswer($answerId)

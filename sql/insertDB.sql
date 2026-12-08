@@ -1,3 +1,13 @@
+USE ideastock;
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+TRUNCATE TABLE answer;
+TRUNCATE TABLE question;
+TRUNCATE TABLE user;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
 INSERT INTO user(loginId, password, name) VALUES
 ('kawanami', '12abcd', '川波'),
 ('mamichi0', '34efgh', '間道'),
@@ -20,4 +30,4 @@ INSERT INTO answer(questionId, userId, answer, date) VALUES
 INSERT INTO answer(questionId, userId, answer, date) VALUES
 (2, 2, '東京都千代田区千代田1-1-1 サンプルビル101号室 テスト太郎 TEL:03-1234-5678 東京都千代田区千代田1-1-1 サンプルビル101号室 テスト太郎 TEL:03-1234-5678 東京都千代田区千代田1-1-1 サンプルビル101号12', '2026-12-07 14:30:00');
 INSERT INTO answer(questionId, userId, answer, date) VALUES
-(4, 3, 'あいうえお12345かきくけこ67890さしすせそ12345たちつてと67890なにぬねの12345はひふへほ67890まみむめも12345やゆよ67890らりるれろ12345わをん67890あいうえお12345かきくけこ67890さしすせそ12345たち12', '2026-12-08 13:35:20');
+(3, 3, 'あいうえお12345かきくけこ67890さしすせそ12345たちつてと67890なにぬねの12345はひふへほ67890まみむめも12345やゆよ67890らりるれろ12345わをん67890あいうえお12345かきくけこ67890さしすせそ12345たち12', '2026-12-08 13:35:20');
