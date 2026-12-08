@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!--登録者入力画面-->
     <form action="" method="POST">
         <div class="container">
-          <p>利用者登録</p>
+          <h1>利用者登録</h1>
             <label for="viewName">表示名</label>
             <input type="text" id="viewName" name="viewName" value="">
         </div>
