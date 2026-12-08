@@ -1,24 +1,27 @@
 <?php
 include 'includes/function.php';
 session_start();
-$page = "index.php";
+$page = "";
+$err = "";
 
-if (isset($_GET['page'])) {
-    $page = $_GET['page'];
+if (isset($_SESSION['id'])) {
+    header("Location:" . $_GET['page']);
+    exit();
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['quserPw'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['userPw'])) {
     $userId = $_POST['userId'];
     $userPw = $_POST['userPw'];
     if (isUser($userId, $userPw) == true) {
-        $page = $_GET['page'];
+        $userId = $_SESSION['userId'] ?? ''; 
+        $$userPw = $_SESSION['$uerPw'] ?? ''; 
         header("Location:" . $page);
         exit();
     } else {
         $err = "ユーザーIDまたはパスワードが違います。";
+
     }
 }
-
 
 ?>
 <!DOCTYPE html>
@@ -31,11 +34,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['qus
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/index.css">
 </head>
-
 <body>
     <?php include('includes/header.php'); ?>
     <main role="main" class="container" style="padding:60px 15px 0">
         <div>
+            <?php
+                if($err){
+                    echo "ユーザーIDまたはパスワードが違います。";
+                }
+            ?>  
             <form action="index.php" method="post">
                 <div class="form-row">
                     <label for="name">ユーザーID</label>
@@ -55,7 +62,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['qus
             </form>
         </div>
     </main>
-
 </body>
-
 </html>
