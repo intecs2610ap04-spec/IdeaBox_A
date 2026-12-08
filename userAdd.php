@@ -43,30 +43,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-    <?php
-    include('./includes/header.php'); ?>
+    <?php include 'includes/header.php'; ?>
 
     <!--登録者入力画面-->
-    <p>利用者登録</p>
     <form action="" method="POST">
-        <div class="form-row">
+        <div class="container">
+          <p>利用者登録</p>
             <label for="viewName">表示名</label>
             <input type="text" id="viewName" name="viewName" value="">
         </div>
 
-        <div class="form-row">
+        <div class="container">
             <label for="userId">ユーザーID</label>
             <input type="text" id="userId" name="userId" value="">
         </div>
 
-        <div class="form-row">
+        <div class="container">
             <label for="pass">パスワード</label>
             <input type="password" id="pass" name="pass" value="">
         </div>
 
         <input type="hidden" name="page" value="<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>">
 
-        <div>
+        <div class="container">
             <input type="submit" value="登録">
             <span class='err_msg'> <?php if ($err !== '') { echo $err; } ?></span>
         </div>
@@ -75,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!--戻る操作-->
     <form action="index.php" method="GET">
         <input type="hidden" name="page" value="<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>">
-        <div>
+        <div class="container">
             <input type="submit" value="戻る">
         </div>
     </form>
