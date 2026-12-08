@@ -189,12 +189,20 @@ function addAnswer($userId, $questionid, $answer)
 
 }
 
-function updateQuestion($questionId, $question)
+function updateQuestion(int $questionId, string $question): bool
 {
-  // DB接続
-  $db = Connect();
-  // 質問IDに紐づく質問内容をDBで更新する
+    // DB接続
+    $db = Connect();
 
+    // 質問IDに紐づく質問内容をDBで更新する
+    $sql = "UPDATE questions SET question = :question WHERE id = :questionId";
+
+    $stmt = $db->prepare($sql);
+
+    $stmt->bindValue(':question', $question, PDO::PARAM_STR);
+    $stmt->bindValue(':questionId', $questionId, PDO::PARAM_INT);
+
+    return $stmt->execute();
 }
 
 function getAnswers($questionId)
