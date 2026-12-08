@@ -1,11 +1,32 @@
 .err_msg {
-color: red;
+    font-size: 2.0rem;
+    font-weight: bold;
+    color: red;
+}
+
+.question {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 20px;
+    border: 1px solid black;
+    margin: 10px;
+    .q_text {
+        overflow-wrap: anywhere; /* 長い文字列でも枠内で折り返し */
+        word-break: break-word;
+    }
+}
+
+.question p {
+    font-size: 0.7rem;
 }
 
 .button {
     display: flex;
     flex-direction: row;
-    padding: 10px 10%;
-    justify-content: space-between;
-    background-color: #b6b6b6;
+    box-sizing: border-box;
+    padding-bottom: 10px;
+    justify-content: left;
+    gap: 10px;
 }
