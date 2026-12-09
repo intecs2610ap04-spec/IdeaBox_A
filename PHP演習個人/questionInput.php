@@ -78,7 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </form>
 
     <!-- 質問一覧に戻る -->
-    <form action="questions.php" method="GET">
+    <form action="../questions.php" method="GET">
         <button type="submit">戻る</button>
     </form>
 
