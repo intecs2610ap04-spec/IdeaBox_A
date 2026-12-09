@@ -1,4 +1,5 @@
 <?php
+$_SESSION_Start();
 include ('includes/function.php');   
 $err = "";
 $message = "";
