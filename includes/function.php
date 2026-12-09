@@ -181,6 +181,17 @@ function addAnswer($userId, $questionid, $answer)
   // DB接続
   $db = Connect();
   // 登録時点の日時を取得し、回答をDBに登録する
+  try {
+    $stmt = $db->prepare("INSERT INTO answer(questionId, userId, answer, date) VALUES (:questionid, :userId, :answerStr, NOW())");
+    $stmt->bindParam(':questionid', $questionid, PDO::PARAM_INT);
+    $stmt->bindParam(':userId', $userId, PDO::PARAM_INT);
+    $stmt->bindParam(':answerStr', $answer, PDO::PARAM_INT);
+    $stmt->execute();
+
+    return true;
+  } catch (PDOException $e) {
+    exit('エラー：' . $e->getMessage());
+  }
 
 }
 

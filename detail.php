@@ -1,10 +1,15 @@
 <?php
 include './includes/function.php';
 session_start();
+
+// 直接アクセスされた場合は質問一覧画面へ遷移
+if (!isset($_GET['questionId'])) {
+    header('Location: questions.php');
+    exit();
+}
+
 $userId = $_SESSION['userId'] ?? 0;
-// $_SESSION['userId']=1;
 $questionId = $_GET['questionId'];
-// $questionId = 1; // テスト用
 $questionInfo = getQuestionById($questionId);
 $answerInfo = getAnswers($questionId);
 
@@ -12,8 +17,9 @@ $answerInfo = getAnswers($questionId);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $answerId = $_POST['answerId'];
     if (deleteAnswer($answerId)) {
-        // 再描画
+        // リダイレクト
         header('Location: detail.php?questionId=' . $questionId);
+        exit();
     }
 }
 ?>
@@ -32,30 +38,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include 'includes/header.php'; ?>
     <div class="container detail-container">
         <h2>質問</h2>
-        <div class="question">
+        <div class="question-area">
             <h3><?php echo $questionInfo['name']; ?></h3>
             <p><?php echo $questionInfo['question']; ?></p>
             <p><?php echo $questionInfo['date']; ?></p>
             <form action="answer.php" method="get">
-                <input type="hidden" name="questionId" value="<?php $questionInfo['id']; ?>">
+                <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
                 <input type="hidden" name="page" value="answer.php">
                 <input type="submit" name="answer" value="回答">
             </form>
             <form action="questionEdit.php" method="get">
-                <input type="hidden" name="questionId" value="<?php $questionInfo['id']; ?>">
+                <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
                 <?php if (!$answerInfo): ?>
                     <input type="submit" name="edit" value="編集">
                 <?php endif; ?>
             </form>
         </div>
         <?php if (!empty($answerInfo)): ?>
-            <div class="answers">
+            <div class="answers-area">
                 <h2>回答</h2>
                 <?php foreach ($answerInfo as $index): ?>
-                    <div class="answer">
-                        <h3><?php echo $index['name']; ?></h3>
-                        <p><?php echo $index['answer']; ?></p>
-                        <p><?php echo $index['date']; ?></p>
+                    <div class="answer-area">
+                        <h3><?= $index['name']; ?></h3>
+                        <p><?= $index['answer']; ?></p>
+                        <p><?= $index['date']; ?></p>
                         <form action="<?= 'detail.php?questionId=' . $questionId ?>" method="post">
                             <input type="hidden" name="answerId" value="<?= $index['id'] ?>">
                             <?php if ($userId === $index['userId']): ?>
@@ -69,13 +75,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <?php
-    echo '<pre>';
-    echo 'Session[userId] = ' . $userId . '<br>';
-    echo '<br>';
-    var_dump($questionInfo);
-    echo '<br>';
-    var_dump($answerInfo);
-    echo '</pre>';
+    // echo '<pre>';
+    // echo 'Session[userId] = ' . $userId . '<br>';
+    // echo '<br>';
+    // var_dump($questionInfo);
+    // echo '<br>';
+    // var_dump($answerInfo);
+    // echo '</pre>';
     ?>
 </body>
 

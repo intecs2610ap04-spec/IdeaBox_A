@@ -1,6 +1,22 @@
+<?php
+$page = basename($_SERVER['SCRIPT_NAME']);
+if (isset($_GET['questionId'])) {
+    $page .= '?questionId=' . rawurlencode($_GET['questionId']);
+}
+?>
 <nav>
     <a href="questions.php"><h1>アイデア倉庫</h1></a>
     <div>
+        <?php if (isset($_SESSION['userId'])): ?>
+            <span>
+                <?php
+                // echo $_SESSION['userId'];
+                // echo $_SESSION['name'];
+                ?>
+            </span>
+        <?php else: ?>
+            <!-- <span>ゲスト さん</span> -->
+        <?php endif; ?>
         <?php if (basename($_SERVER['SCRIPT_NAME']) === 'questions.php'): ?>
             <form action="questionInput.php" method="get">
                 <input type="hidden" value="questionInput.php">
@@ -11,6 +27,13 @@
             <form action="logout.php" method="post">
                 <input type="submit" name="logout" value="ログアウト">
             </form>
+        <?php else: ?>
+            <?php if (basename($_SERVER['SCRIPT_NAME']) !== 'index.php'): ?>
+                <form action="index.php" method="get">
+                    <input type="hidden" name="page" value="<?= $page ?>">
+                    <input type="submit" value="ログイン">
+                </form>
+            <?php endif; ?>
         <?php endif; ?>
     </div>
 </nav>
