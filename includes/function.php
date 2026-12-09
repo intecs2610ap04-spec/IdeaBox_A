@@ -94,29 +94,24 @@ function getQuestion()
 
 function addQuestion(int $userId, string $question): bool
 {
-    // DB接続
     $db = Connect();
 
-    // 質問登録時点の日時を取得
     $createdAt = date('Y-m-d H:i:s');
 
-    // 質問をDBに登録
-    $sql = "INSERT INTO questions (user_id, question, created_at)
-            VALUES (:user_id, :question, :created_at)";
+    $sql = "INSERT INTO question (userId, question, date)
+            VALUES (:userId, :question, :date)";
 
     try {
         $stmt = $db->prepare($sql);
 
-        $result = $stmt->execute([
-            ':user_id' => $userId,
+        return $stmt->execute([
+            ':userId' => $userId,
             ':question' => $question,
-            ':created_at' => $createdAt
+            ':date' => $createdAt
         ]);
 
-        // 登録成功ならtrue、失敗ならfalse
-        return $result;
-
     } catch (PDOException $e) {
+        echo 'DBエラー：' . $e->getMessage();
         return false;
     }
 }
@@ -194,21 +189,31 @@ function addAnswer($userId, $questionid, $answer)
 
 }
 
+
 function updateQuestion(int $questionId, string $question): bool
 {
     // DB接続
     $db = Connect();
 
-    // 質問IDに紐づく質問内容をDBで更新する
-    $sql = "UPDATE questions SET question = :question WHERE id = :questionId";
+    // 質問内容を更新
+    $sql = "UPDATE question
+            SET question = :question
+            WHERE id = :questionId";
 
-    $stmt = $db->prepare($sql);
+    try {
+        $stmt = $db->prepare($sql);
 
-    $stmt->bindValue(':question', $question, PDO::PARAM_STR);
-    $stmt->bindValue(':questionId', $questionId, PDO::PARAM_INT);
+        $stmt->bindValue(':question', $question, PDO::PARAM_STR);
+        $stmt->bindValue(':questionId', $questionId, PDO::PARAM_INT);
 
-    return $stmt->execute();
+        return $stmt->execute();
+
+    } catch (PDOException $e) {
+        echo 'DBエラー：' . $e->getMessage();
+        return false;
+    }
 }
+
 
 function getAnswers($questionId)
 {

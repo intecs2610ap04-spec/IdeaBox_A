@@ -7,12 +7,11 @@ $err = null;
 $questions = getQuestion();          // 二次元連想配列にセット
 
 // 削除ボタンが押されたときの処理
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['question_id'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['questionId'])) {
   // ログインしているか確認（$_SESSION['ID'] を使用）
   if (isset($_SESSION['userId'])) {
-    $questionId = filter_input(INPUT_POST, 'question_id', FILTER_VALIDATE_INT);
+    $questionId = filter_input(INPUT_POST, 'questionId', FILTER_VALIDATE_INT);
     $login_userid = $_SESSION['userId'];
-
     if ($questionId !== false && $questionId !== null) {
       deleteQuestion($questionId);
     }
@@ -38,32 +37,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['que
 <?php include 'includes/header.php'; ?> <!-- ヘッダーの読み込み -->
 
 <body>
+  <div class="container">
+    <?php if (count($questions) === 0): ?>
+      <?php $err = "表示できる質問は存在しません" ?>
+      <p class="err_msg"><?php echo $err ?></p>
+    <?php else: ?>
+      <?php foreach ($questions as $question): ?>
+        <div class="question">
+          <h2><?php echo $question['name'] ?></h2>
+          <h3 class="q_text"><?php echo $question['question'] ?></h3>
+          <p><?php echo $question['date'] ?></p>
 
-  <?php if (count($questions) === 0): ?>
-    <?php $err = "表示できる質問はありません" ?>
-    <p class="err_msg"><?php echo $err ?></p>
-  <?php else: ?>
-    <p class="err_msg"><?php echo $err ?></p>
-    <?php foreach ($questions as $question): ?>
-      <p><?php echo $question['name'] ?></p>
-      <p><?php echo $question['question'] ?></p>
-      <p><?php echo $question['date'] ?></p>
-
-      <div class="button">
-        <form action="detail.php" method="get">
-          <input type="hidden" name="questionId" value="<?= htmlspecialchars((string)($question['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-          <input type="submit" name="detail" value="詳細">
-        </form>
-        <?php if ($_SESSION['userId'] == $question['userId']): ?>
-          <form method="post" action="" style="display:inline;" onsubmit="return confirm('本当に削除しますか？');">
-            <input type="hidden" name="questionId" value="<?= htmlspecialchars((string)($row['question_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
-            <input type="submit" name="delete" value="削除">
-          </form>
-        <?php endif; ?>
-      </div>
-
-    <?php endforeach; ?>
-  <?php endif; ?>
+          <div class="button">
+            <form action="detail.php" method="get"> <!-- 詳細ボタンを押すと質問詳細画面へ -->
+              <input type="hidden" name="questionId" value="<?= htmlspecialchars((string)($question['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+              <input type="submit" name="detail" value="詳細">
+            </form>
+            <?php if ($_SESSION['userId'] == $question['userId']): ?> <!-- 削除ボタンを押すと質問削除処理へ -->
+              <!--    <form method="post" action="" style="display:inline;" onsubmit="return confirm('本当に削除しますか？');"> -->
+              <form method="post" action="">
+                <input type="hidden" name="questionId" value="<?= htmlspecialchars((string)($question['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="submit" name="delete" value="削除">
+              </form>
+            <?php endif; ?>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    <?php endif; ?>
+  </div>
 
 </body>
 

@@ -1,4 +1,5 @@
 <?php
+include ('../includes/function.php');  
 $err = "";
 $message = "";
 $question = "";
