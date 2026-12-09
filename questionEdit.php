@@ -1,0 +1,110 @@
+<?php
+include ('includes/function.php');   
+$err = "";
+$message = "";
+
+// 質問IDを取得
+$questionId = $_POST["questionId"] ?? $_GET["questionId"] ?? "";
+
+// 質問内容を取得
+$questionText = $_POST["questionText"] ?? "";
+
+// 編集ボタンが押された場合
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    // 質問内容の前後の空白を削除
+    $questionText = trim($questionText);
+
+    // 質問IDチェック
+    if ($questionId === "") {
+        $err = "質問IDが取得できません。";
+    }
+
+    // 空欄チェック
+    elseif ($questionText === "") {
+        $err = "質問を入力してください。";
+    }
+
+    // 文字数チェック
+    elseif (mb_strlen($questionText) > 256) {
+        $err = "質問は256文字以内で入力してください。";
+    }
+
+    // 入力チェック成功
+    else {
+        $message = "入力チェックが成功しました。";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>アイデア倉庫</title>
+
+    <!-- CSS読み込み -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/questionEdit.css">
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <?php include('includes/header.php'); ?>
+
+    <h2>質問を編集する</h2>
+
+    <!-- エラーメッセージ -->
+    <?php if ($err !== ""): ?>
+        <p style="color:red;">
+            <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
+        </p>
+    <?php endif; ?>
+
+    <!-- 成功メッセージ -->
+    <?php if ($message !== ""): ?>
+        <p style="color:green;">
+            <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
+        </p>
+    <?php endif; ?>
+
+    <!-- 質問編集フォーム -->
+    <form action="questionEdit.php" method="POST">
+
+        <input
+            type="hidden"
+            name="questionId"
+            value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
+        >
+
+        <textarea
+            name="questionText"
+            rows="8"
+            cols="50"
+            maxlength="256"
+            placeholder="質問を入力してください"
+            required
+        ><?php echo htmlspecialchars($questionText, ENT_QUOTES, 'UTF-8'); ?></textarea>
+
+        <br><br>
+
+        <button type="submit">編集</button>
+
+    </form>
+
+    <!-- 詳細画面に戻る -->
+    <form action="detail.php" method="GET">
+
+        <input
+            type="hidden"
+            name="questionId"
+            value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
+        >
+
+        <button type="submit">戻る</button>
+
+    </form>
+
+</body>
+</html>
