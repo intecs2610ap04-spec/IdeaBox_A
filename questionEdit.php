@@ -1,5 +1,5 @@
 <?php
-$_SESSION_Start();
+session_start();
 include ('includes/function.php');   
 $err = "";
 $message = "";

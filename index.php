@@ -4,16 +4,15 @@ session_start();
 $page = "questions.php";
 $err = "";
 
-
+if (isset($_GET['page'])) {
+    $_SESSION['page'] = $_GET['page'];
+}
 
 if (isset($_SESSION['userId'])) {
 //     // header("Location:" . $_GET['page']);
 //     //確認
 
-    $page = "questions.php";
-    $page = $_GET['page'];
-    $_SESSION['page'] = $_GET['page'];
-    header("Location:".$_SESSION['page']);
+    header("Location:".$page);
     exit();
 }
 
@@ -25,7 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
         //確認
         $_SESSION['userId'] = $user['id'];
         // $userPw = $_SESSION['$uerPw'] ?? ''; 
-        header("Location:questions.php");
+        $page=$_SESSION['page'];
+        header("Location: ".$page);
         exit();
     } else {
         $err = "ユーザーIDまたはパスワードが違います。";
