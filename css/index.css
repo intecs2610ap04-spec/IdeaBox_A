@@ -35,7 +35,14 @@ form{
         margin-top:0;
     }
     .button-area .btn{
-    width:100px;
-    height:38px;
-    margin-bottom:5px;
+        width:100px;
+        height:38px;
+        margin-bottom:5px;
     }
+
+    .error-message {
+        color: red;
+    }
+
+
+    
