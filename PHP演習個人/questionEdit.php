@@ -94,7 +94,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </form>
 
     <!-- 詳細画面に戻る -->
-    <form action="detail.php" method="GET">
+    <form action="../detail.php" method="GET">
 
         <input
             type="hidden"
