@@ -1,4 +1,4 @@
-<?php
+<?php $_SESSION['page'] = basename($_SERVER['SCRIOT_NAME']);
 include ('includes/function.php');  
 $err = "";
 $message = "";
