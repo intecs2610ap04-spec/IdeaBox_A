@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
 
             if (addUser($viewName, $userId, $UserPw)) {
-                header('Location: questions.php');
+                header('Location: index.php');
              } else if (getUser($userId, $UserPw)){
                 $err = '登録に失敗しました。ユーザーIDとパスワードの組み合わせが既に登録されている可能性があります。'; //エラーメッセージ
             }
