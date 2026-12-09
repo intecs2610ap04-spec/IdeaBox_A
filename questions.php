@@ -8,10 +8,9 @@ $questions = getQuestion();          // 二次元連想配列にセット
 
 // 削除ボタンが押されたときの処理
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['questionId'])) {
-  // ログインしているか確認（$_SESSION['ID'] を使用）
+  // ログインしているか確認（$_SESSION['userId'] を使用）
   if (isset($_SESSION['userId'])) {
     $questionId = filter_input(INPUT_POST, 'questionId', FILTER_VALIDATE_INT);
-    $login_userid = $_SESSION['userId'];
     if ($questionId !== false && $questionId !== null) {
       deleteQuestion($questionId);
     }
@@ -33,7 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['que
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/questions_style.css">
 </head>
-<?php $_SESSION['userId'] = 1; ?> <!-- id に　1をセット（テスト用) -->
 <?php include 'includes/header.php'; ?> <!-- ヘッダーの読み込み -->
 
 <body>
@@ -53,7 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['que
               <input type="hidden" name="questionId" value="<?= htmlspecialchars((string)($question['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
               <input type="submit" name="detail" value="詳細">
             </form>
-            <?php if ($_SESSION['userId'] == $question['userId']): ?> <!-- 削除ボタンを押すと質問削除処理へ -->
+            <!--ログインしていて、ログインユーザーが作成した質問に質問削除ボタンを表示する -->
+            <?php if (isset($_SESSION['userId']) && (int)$_SESSION['userId'] === (int)$question['userId']): ?> 
               <!--    <form method="post" action="" style="display:inline;" onsubmit="return confirm('本当に削除しますか？');"> -->
               <form method="post" action="">
                 <input type="hidden" name="questionId" value="<?= htmlspecialchars((string)($question['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
