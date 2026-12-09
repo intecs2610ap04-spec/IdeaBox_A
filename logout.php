@@ -9,8 +9,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['logout'])) {
     // サーバー側のセッションを破棄する
     session_destroy();
 
-    // 再読み込み時の二重送信を防ぐためリダイレクト
-    header('Location: index.php');
+    // 質問一覧画面へ遷移
+    header('Location: questions.php');
     exit;
 }
 ?>
