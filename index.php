@@ -4,23 +4,26 @@ session_start();
 $err = "";
 
 
-$page = "detail.php";
-$page = "questions.php";
+
 $page = "index.php";
-
-
-if (isset($_SESSION['userId'])) { 
-    //* header("Location:" . $_GET['page']);
-    //*確認
-    // $page = $_GET['page'];
+$page = "questions.php";
+$page = "detail.php";
+//---------------
+// if (isset($_SESSION['userId'])) { 
+//     // header("Location:" . $_GET['page']);
+//     // 確認
+//     $page = $_GET['page'];
+//     header("Location:".$page);
+//     exit();
+// }
+//-----------------
+if (! isset($_SESSION['userId'])) { 
+    // header("Location:" . $_GET['page']);
+    // 確認
+    $page = $_GET['page'];
     header("Location:".$page);
     exit();
 }
-
-
-
-
-
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['userPw'])) {
     $userId = $_POST['userId'];
