@@ -8,7 +8,7 @@
             </form>
         <?php endif; ?>
         <?php if (isset($_SESSION['userId'])): ?>
-            <form action="index.php" method="post">
+            <form action="logout.php" method="post">
                 <input type="submit" name="logout" value="ログアウト">
             </form>
         <?php endif; ?>
