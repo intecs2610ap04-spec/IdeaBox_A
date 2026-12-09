@@ -169,8 +169,8 @@ function getAnswersByQuestionId($questionId)
     $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
     $stmt->execute();
 
-    // 存在すれば配列の中に連想配列の形で返す。無ければ fetchAll() が false を返す
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // 存在すれば配列の中に連想配列の形で返す。無ければ false を返す
+    return $stmt->fetchAll(PDO::FETCH_ASSOC)?:false;
   } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
   }
@@ -216,7 +216,17 @@ function getAnswers($questionId)
   // DB接続
   $db = Connect();
   // 質問IDに紐づく回答一覧をDBから取得する
+  try {
+    $stmt = $db->prepare("SELECT answer.id, answer.userId, user.name, answer.answer, answer.date FROM answer 
+    INNER JOIN user ON answer.userId = user.id WHERE answer.deleteFlg = 0 AND questionId = :Qid ORDER BY date DESC");
+    $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
+    $stmt->execute();
 
+    // 取得した回答データの連想配列（該当なし・エラー時は空配列）
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  } catch (PDOException $e) {
+    return [];
+  }
 }
 
 function deleteAnswer($answerId)
@@ -225,5 +235,14 @@ function deleteAnswer($answerId)
   // DB接続
   $db = Connect();
   // 回答IDに紐つく回答をDBから論理削除する
+  try {
+    $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE id = :answerId");
+    $stmt->bindParam(':answerId', $answerId, PDO::PARAM_INT);
+    $stmt->execute();
 
+    // true:削除成功
+    return true;
+  } catch (PDOException $e) {
+    exit('エラー：' . $e->getMessage());
+  }
 }
