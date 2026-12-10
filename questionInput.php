@@ -1,7 +1,11 @@
 <?php 
-$_SESSION_Start();
+SESSION_Start();
+include ('includes/function.php');   
 $_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']);
-include ('includes/function.php');  
+include('includes/function.php');
+if (!isset($_SESSION['userId'])) {
+header('Location: index.php') ;   
+}  
 $err = "";
 $message = "";
 $question = "";
