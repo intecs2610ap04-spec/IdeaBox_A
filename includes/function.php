@@ -33,15 +33,16 @@ function isUser($userId, $UserPw)
     exit('エラー：' . $e->getMessage());
   }
   // パスワードが一致すれば true、一致しなければ falseを返す
-  if (count($users) === 0) {
+   if (count($users) === 0) {
     return false;          // ユーザーが存在しなければ falseを返す
   } else {
     foreach ($users as $user) {
-      if (password_verify($UserPw, $user['password'])) {
+      $hash_pass = $user['password'];
+      if (password_verify($UserPw, $hash_pass)) {
         return true;
       }
-      return false;
     }
+    return false;
   }
 }
 
@@ -66,11 +67,12 @@ function getUser($userId, $UserPw)
     return false;          // ユーザーが存在しなければ falseを返す
   } else {
     foreach ($users as $user) {
-      if (password_verify($UserPw, $user['password'])) {
+      $hash_pass = $user['password'];
+      if (password_verify($UserPw, $hash_pass)) {
         return $user;      //連想配列を返す
       }
-      return false;
     }
+    return false;
   }
 }
 
@@ -100,9 +102,7 @@ function updateUser($Id, $viewNameN, $userIdN, $UserPwN)
   $db = Connect();
   // 引数を基に利用者情報をDBに登録する。
   try {
-    $updatesql = 'UPDATE user SET (loginId = :userIdN, password = :UserPwN, name = :viewNameN)
-    WHERE id = :Id
-    ';
+    $updatesql = 'UPDATE user SET loginId = :userIdN, password = :UserPwN, name = :viewNameN WHERE id = :Id';
     $stmt = $db->prepare($updatesql);
 
     $stmt->bindParam(':Id', $Id, PDO::PARAM_STR);

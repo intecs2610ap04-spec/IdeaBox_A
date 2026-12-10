@@ -12,11 +12,11 @@ ALTER TABLE user AUTO_INCREMENT = 1;
 
 /* ユーザーテーブル追加 */
 INSERT INTO user(loginId, password, name) VALUES
-('kawanami', '12abcd', '川波'),
-('mamichi0', '34efgh', '間道'),
-('kita0000', '56ijkl', '北'),
-('hashimoto', '78mnop', '橋本'),
-('sasaki00', '90qrst', '佐々木');
+('kawanami', '$2y$10$tm5R41KK4TmmjGnYOAT6Re/BZDJ4CITi2Gw0N5nfF7gdC5Ek1pS.u', '川波'),    /* pw = 12abcd */
+('mamichi0', '$2y$10$b6XsqSh2IqW3RfHljUcj6uqevxR18WwQ5tfq7p17TXo2ZLxxVE022', '間道'),    /* pw = 34efgh */
+('kita0000', '$2y$10$7CYlNMHeDXUfJCi/TBCcb.pPg62O6R.GCoYrbZq7bq5exaMUYxxwG', '北'),      /* pw = 56ijkl */
+('hashimoto', '$2y$10$ZsO.2Ya1irCC25MYfMPZB.3feXpxGKikMoSRqm4NrLmFMRQsGwNxy', '橋本'),   /* pw = 78mnop */
+('sasaki00', '$2y$10$HRcqGRhtGWWNF8Cmwm2r2ep9gTVWTixOmMmoNF./VYutbEfjIvkAa', '佐々木');  /* pw = 90qrst */
 
 
 /* 質問テーブル追加 */

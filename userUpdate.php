@@ -35,11 +35,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($userIdN === '') {
             $userIdN = $userId;
+        } else {
+            $userId = $userIdN;
         }
         if ($UserPwN === '') {
             $UserPwN = $UserPw;
+        } else {
+            $UserPw = $UserPwN;
         }
-        if (updateUser($Id, $viewNameN, $userIdN, $UserPwN)) {
+        // 更新予定のユーザーidとパスワードが存在しているかチェック
+        if (isUser($userId, $UserPw)) {
+            $err = '利用者情報更新に失敗しました。同一のユーザーとパスワードが存在しています'; //存在していた場合のエラーメッセージ
+        } else if (updateUser($Id, $viewNameN, $userIdN, $UserPwN)) {
             $err = '利用者情報更新に成功しました。'; //正常時メッセージ
         } else {
             $err = '利用者情報更新に失敗しました。'; //エラーメッセージ
