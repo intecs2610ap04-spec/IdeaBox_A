@@ -17,11 +17,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($viewName === '' || $userId === '' || $UserPw === '') {
         $err = '表示名・ユーザーID・パスワードをすべて入力してください。'; //エラーメッセージ
         //エラー処理
-     
+    }else if(isUser($userId,$UserPw)){
+        $err = '登録に失敗しました。ユーザーIDとパスワードの組み合わせが既に登録されている可能性があります。'; //エラーメッセージ
     }else if  (addUser($viewName, $userId, $UserPw)) {
             header('Location: index.php');
-        } else if (getUser($userId, $UserPw)) {
-            $err = '登録に失敗しました。ユーザーIDとパスワードの組み合わせが既に登録されている可能性があります。'; //エラーメッセージ
         } else {
             $err = '接続エラーが発生しました。'; //エラーメッセージ
         }
