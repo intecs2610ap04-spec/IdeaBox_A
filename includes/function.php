@@ -190,7 +190,7 @@ function addAnswer($userId, $questionid, $answer)
     $stmt = $db->prepare("INSERT INTO answer(questionId, userId, answer, date) VALUES (:questionid, :userId, :answerStr, NOW())");
     $stmt->bindParam(':questionid', $questionid, PDO::PARAM_INT);
     $stmt->bindParam(':userId', $userId, PDO::PARAM_INT);
-    $stmt->bindParam(':answerStr', $answer, PDO::PARAM_INT);
+    $stmt->bindParam(':answerStr', $answer, PDO::PARAM_STR);
     $stmt->execute();
 
     return true;
