@@ -1,6 +1,5 @@
 <?php
-SESSION_Start();
-include ('includes/function.php');   
+SESSION_Start(); 
 $_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']);
 include('includes/function.php');
 $err = "";
