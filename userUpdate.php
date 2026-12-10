@@ -25,34 +25,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($userId === '' || $UserPw === '') {
         $err = 'ユーザーID・パスワードは入力してください。'; //エラーメッセージ
         //エラー処理
-    } else if (isUser($userId, $UserPw)) {
-        $user = getUser($userId, $UserPw);
-        // userテーブルのキー項目をセット
-        $Id = $user['id'];
-        // 入力の無かった更新情報は現在の情報を受け渡す
-        if ($viewNameN === '') {
-            $viewNameN = $user['name'];
-        }
-        if ($userIdN === '') {
-            $userIdN = $userId;
-        } else {
-            $userId = $userIdN;
-        }
-        if ($UserPwN === '') {
-            $UserPwN = $UserPw;
-        } else {
-            $UserPw = $UserPwN;
-        }
-        // 更新予定のユーザーidとパスワードが存在しているかチェック
-        if (isUser($userId, $UserPw)) {
-            $err = '利用者情報更新に失敗しました。同一のユーザーとパスワードが存在しています'; //存在していた場合のエラーメッセージ
-        } else if (updateUser($Id, $viewNameN, $userIdN, $UserPwN)) {
-            $err = '利用者情報更新に成功しました。'; //正常時メッセージ
-        } else {
-            $err = '利用者情報更新に失敗しました。'; //エラーメッセージ
-        }
     } else {
-        $err = 'ユーザーが存在しません'; //エラーメッセージ
+        $user = getUser($userId, $UserPw);
+        // 現在の入力値があっているかチェック
+        if ($user['id'] === $_SESSION['userId']) {
+            // 入力値があっていた場合、更新処理を継続する
+            //userテーブルのキー項目をセット
+            $Id = $user['id'];
+            // 入力の無かった更新情報は現在の情報を受け渡す
+            if ($viewNameN === '') {
+                $viewNameN = $user['name'];
+            }
+            if ($userIdN === '') {
+                $userIdN = $userId;
+            } else {
+                $userId = $userIdN;
+            }
+            if ($UserPwN === '') {
+                $UserPwN = $UserPw;
+            } else {
+                $UserPw = $UserPwN;
+            }
+            // 更新予定のユーザーidとパスワードが存在しているかチェック
+            if (isUser($userId, $UserPw)) {
+                $err = '利用者情報更新に失敗しました。同一のユーザーとパスワードが存在しています'; //存在していた場合のエラーメッセージ
+            } else if (updateUser($Id, $viewNameN, $userIdN, $UserPwN)) {
+                $err = '利用者情報更新に成功しました。'; //正常時メッセージ
+            } else {
+                $err = '利用者情報更新に失敗しました。'; //エラーメッセージ
+            }
+        } else {
+            $err = '現在のユーザーとパスワードが間違っています'; //存在していた場合のエラーメッセージ  
+        }
     }
 }
 
