@@ -22,16 +22,26 @@ function isUser($userId, $UserPw)
   $db = Connect();
   // DBに登録されているユーザーか確認する。
   try {
-    $stmt = $db->prepare("SELECT * FROM user WHERE loginId=:userId AND password=:UserPw");
+    $stmt = $db->prepare("SELECT * FROM user WHERE loginId=:userId");
     // パラメータ割り当て
     $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
-    $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
     // クエリ実行
     $stmt->execute();
-    // ユーザーが存在すれば true、存在しなければ falseを返す
-    return $stmt->fetch() !== false;
+    // 読み込んだ内容を二次元連想配列にセット
+    $users = $stmt->fetchAll();
   } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
+  }
+  // パスワードが一致すれば true、一致しなければ falseを返す
+  if (count($users) === 0) {
+    return false;          // ユーザーが存在しなければ falseを返す
+  } else {
+    foreach ($users as $user) {
+      if (password_verify($UserPw, $user['password'])) {
+        return true;
+      }
+      return false;
+    }
   }
 }
 
@@ -39,39 +49,49 @@ function getUser($userId, $UserPw)
 {
   // DB接続
   $db = Connect();
-  // ログインID、パスワードを基にDBに登録されているユーザー情報を取得し、連想配列で返却する。
+  // ログインID、userテーブルに登録されているユーザー情報を取得する。
   try {
-    $stmt = $db->prepare("SELECT * FROM user WHERE loginId=:userId AND password=:UserPw");
+    $stmt = $db->prepare("SELECT * FROM user WHERE loginId=:userId");
     // パラメータ割り当て
     $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
-    $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
     // クエリ実行
     $stmt->execute();
-    // 行があれば連想配列、無ければ fetch() がfalseを返す (FETCH_ASSOCは連想配列を明示)
-    return $stmt->fetch(PDO::FETCH_ASSOC);
+    // 読み込んだ内容を二次元連想配列にセット
+    $users = $stmt->fetchAll();
   } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
+  }
+  // パスワードが一致すれば true、一致しなければ falseを返す
+  if (count($users) === 0) {
+    return false;          // ユーザーが存在しなければ falseを返す
+  } else {
+    foreach ($users as $user) {
+      if (password_verify($UserPw, $user['password'])) {
+        return $user;      //連想配列を返す
+      }
+      return false;
+    }
   }
 }
 
 function addUser($viewName, $userId, $UserPw)
 {
-    // DB接続
-    $db = Connect();
-    // 引数を基に利用者情報をDBに登録する。
-    try{
-        $insertsql = 'INSERT INTO user (loginId, password, name) VALUES (:userId, :UserPw, :viewName)';
-        $stmt = $db->prepare($insertsql);
+  // DB接続
+  $db = Connect();
+  // 引数を基に利用者情報をDBに登録する。
+  try {
+    $insertsql = 'INSERT INTO user (loginId, password, name) VALUES (:userId, :UserPw, :viewName)';
+    $stmt = $db->prepare($insertsql);
 
-        $stmt->bindParam(':viewName', $viewName, PDO::PARAM_STR);
-        $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
-        $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
-        return $stmt->execute();
-    }catch (PDOException $e){
-      echo ($e->getMessage());
-      //登録できなかったため false を返す
-      return false;
-    }
+    $stmt->bindParam(':viewName', $viewName, PDO::PARAM_STR);
+    $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
+    $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
+    return $stmt->execute();
+  } catch (PDOException $e) {
+    echo ($e->getMessage());
+    //登録できなかったため false を返す
+    return false;
+  }
 }
 
 function getQuestion()
@@ -94,26 +114,25 @@ function getQuestion()
 
 function addQuestion(int $userId, string $question): bool
 {
-    $db = Connect();
+  $db = Connect();
 
-    $createdAt = date('Y-m-d H:i:s');
+  $createdAt = date('Y-m-d H:i:s');
 
-    $sql = "INSERT INTO question (userId, question, date)
+  $sql = "INSERT INTO question (userId, question, date)
             VALUES (:userId, :question, :date)";
 
-    try {
-        $stmt = $db->prepare($sql);
+  try {
+    $stmt = $db->prepare($sql);
 
-        return $stmt->execute([
-            ':userId' => $userId,
-            ':question' => $question,
-            ':date' => $createdAt
-        ]);
-
-    } catch (PDOException $e) {
-        echo 'DBエラー：' . $e->getMessage();
-        return false;
-    }
+    return $stmt->execute([
+      ':userId' => $userId,
+      ':question' => $question,
+      ':date' => $createdAt
+    ]);
+  } catch (PDOException $e) {
+    echo 'DBエラー：' . $e->getMessage();
+    return false;
+  }
 }
 
 function deleteQuestion($questionId)
@@ -121,25 +140,25 @@ function deleteQuestion($questionId)
   // DB接続
   $db = Connect();
   // 質問IDに紐つく回答もDBから論理削除する
-    try {
-        $db->beginTransaction();   // ここから2つの更新を1まとまりにする（排他制御）
+  try {
+    $db->beginTransaction();   // ここから2つの更新を1まとまりにする（排他制御）
 
-        // 質問テーブルの論理削除(deleteFlg ← 1)
-        $stmt = $db->prepare("UPDATE question SET deleteFlg = 1 WHERE id = :questionId");
-        $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
-        $stmt->execute();
+    // 質問テーブルの論理削除(deleteFlg ← 1)
+    $stmt = $db->prepare("UPDATE question SET deleteFlg = 1 WHERE id = :questionId");
+    $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+    $stmt->execute();
 
-        // 紐づく回答全件論理削除(deleteFlg ← 1)（0件でもエラーにならない）
-        $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE questionId = :questionId");
-        $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
-        $stmt->execute();
+    // 紐づく回答全件論理削除(deleteFlg ← 1)（0件でもエラーにならない）
+    $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE questionId = :questionId");
+    $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+    $stmt->execute();
 
-        $db->commit();    // 更新の反映（排他制御の終了）
-        return true;
-    } catch (PDOException $e) {
-        $db->rollBack();          // 途中失敗なら全部取り消し（ロールバック処理）
-        return false;
-    }
+    $db->commit();    // 更新の反映（排他制御の終了）
+    return true;
+  } catch (PDOException $e) {
+    $db->rollBack();          // 途中失敗なら全部取り消し（ロールバック処理）
+    return false;
+  }
 }
 
 function getQuestionById($questionId)
@@ -147,17 +166,17 @@ function getQuestionById($questionId)
   // DB接続
   $db = Connect();
   // 質問IDに紐づく質問情報を取得する。
-    try {
-        $stmt = $db->prepare("SELECT question.id, user.name, question.question, question.date FROM question 
+  try {
+    $stmt = $db->prepare("SELECT question.id, user.name, question.question, question.date FROM question 
         INNER JOIN user ON question.userId = user.id WHERE question.id = :Qid");
-        $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
-        $stmt->execute();
+    $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
+    $stmt->execute();
 
-        // 存在すれば連想配列を返す。無ければ fetch() が false を返す
-        return $stmt->fetch(PDO::FETCH_ASSOC);
-    } catch (PDOException $e) {
-        exit('エラー：' . $e->getMessage());
-    }
+    // 存在すれば連想配列を返す。無ければ fetch() が false を返す
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+  } catch (PDOException $e) {
+    exit('エラー：' . $e->getMessage());
+  }
 }
 
 function getAnswersByQuestionId($questionId)
@@ -175,7 +194,7 @@ function getAnswersByQuestionId($questionId)
     $stmt->execute();
 
     // 存在すれば配列の中に連想配列の形で返す。無ければ false を返す
-    return $stmt->fetchAll(PDO::FETCH_ASSOC)?:false;
+    return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: false;
   } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
   }
@@ -197,32 +216,30 @@ function addAnswer($userId, $questionid, $answer)
   } catch (PDOException $e) {
     exit('エラー：' . $e->getMessage());
   }
-
 }
 
 
 function updateQuestion(int $questionId, string $question): bool
 {
-    // DB接続
-    $db = Connect();
+  // DB接続
+  $db = Connect();
 
-    // 質問内容を更新
-    $sql = "UPDATE question
+  // 質問内容を更新
+  $sql = "UPDATE question
             SET question = :question
             WHERE id = :questionId";
 
-    try {
-        $stmt = $db->prepare($sql);
+  try {
+    $stmt = $db->prepare($sql);
 
-        $stmt->bindValue(':question', $question, PDO::PARAM_STR);
-        $stmt->bindValue(':questionId', $questionId, PDO::PARAM_INT);
+    $stmt->bindValue(':question', $question, PDO::PARAM_STR);
+    $stmt->bindValue(':questionId', $questionId, PDO::PARAM_INT);
 
-        return $stmt->execute();
-
-    } catch (PDOException $e) {
-        echo 'DBエラー：' . $e->getMessage();
-        return false;
-    }
+    return $stmt->execute();
+  } catch (PDOException $e) {
+    echo 'DBエラー：' . $e->getMessage();
+    return false;
+  }
 }
 
 
