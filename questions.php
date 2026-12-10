@@ -1,5 +1,6 @@
 <?php
 session_start();               // セッション開始
+$_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']); //画面名をセッション関数にセット
 include 'includes/function.php';        // 関数の読み込み
 // エラーメッセージにnullをセット
 $err = null;
@@ -52,9 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['que
               <input type="submit" name="detail" value="詳細">
             </form>
             <!--ログインしていて、ログインユーザーが作成した質問に質問削除ボタンを表示する -->
-            <?php if (isset($_SESSION['userId']) && (int)$_SESSION['userId'] === (int)$question['userId']): ?> 
-              <!--    <form method="post" action="" style="display:inline;" onsubmit="return confirm('本当に削除しますか？');"> -->
-              <form method="post" action="">
+            <?php if (isset($_SESSION['userId']) && (int)$_SESSION['userId'] === (int)$question['userId']): ?>
+              <form method="post" action="" style="display:inline;" onsubmit="return confirm('本当に削除しますか？');">
                 <input type="hidden" name="questionId" value="<?= htmlspecialchars((string)($question['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 <input type="submit" name="delete" value="削除">
               </form>

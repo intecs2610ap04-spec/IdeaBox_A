@@ -94,6 +94,29 @@ function addUser($viewName, $userId, $UserPw)
   }
 }
 
+function updateUser($Id, $viewNameN, $userIdN, $UserPwN)
+{
+  // DB接続
+  $db = Connect();
+  // 引数を基に利用者情報をDBに登録する。
+  try {
+    $updatesql = 'UPDATE user SET (loginId = :userIdN, password = :UserPwN, name = :viewNameN)
+    WHERE id = :Id
+    ';
+    $stmt = $db->prepare($updatesql);
+
+    $stmt->bindParam(':Id', $Id, PDO::PARAM_STR);
+    $stmt->bindParam(':viewNameN', $viewNameN, PDO::PARAM_STR);
+    $stmt->bindParam(':userIdN', $userIdN, PDO::PARAM_STR);
+    $stmt->bindValue(':UserPwN', password_hash($UserPwN, PASSWORD_DEFAULT), PDO::PARAM_STR);
+    return $stmt->execute();
+  } catch (PDOException $e) {
+    echo ($e->getMessage());
+    //登録できなかったため false を返す
+    return false;
+  }
+}
+
 function getQuestion()
 {
   // DB接続
