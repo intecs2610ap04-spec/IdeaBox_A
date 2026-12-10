@@ -24,7 +24,7 @@ if (isset($_GET['questionId'])) {
             </form>
         <?php endif; ?>
         <?php if (isset($_SESSION['userId'])): ?>
-            <form action="logout.php" method="post">
+            <form action="logout.php" method="post" onsubmit="return confirm('ログアウトしますか？');">
                 <input type="submit" name="logout" value="ログアウト">
             </form>
         <?php else: ?>
