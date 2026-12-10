@@ -1,3 +1,15 @@
+USE ideastock;
+
+-- テーブル内のデータを全件削除
+DELETE FROM answer;
+DELETE FROM question;
+DELETE FROM user;
+
+-- AUTO_INCREMENTを1に戻す
+ALTER TABLE answer AUTO_INCREMENT = 1;
+ALTER TABLE question AUTO_INCREMENT = 1;
+ALTER TABLE user AUTO_INCREMENT = 1;
+
 /* ユーザーテーブル追加 */
 INSERT INTO user(loginId, password, name) VALUES
 ('kawanami', '12abcd', '川波'),

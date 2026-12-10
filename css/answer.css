@@ -1,0 +1,22 @@
+.answer-container {
+  width: 80%;
+
+  p {
+    overflow-wrap: anywhere;
+  }
+
+  .question-area {
+    border: 1px solid black;
+    padding: 16px;
+  }
+
+  .answer-area {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 48px 96px;
+    .answer {
+      width: 100%;
+      height: 160px;
+    }
+  }
+}
