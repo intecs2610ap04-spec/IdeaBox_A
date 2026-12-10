@@ -25,7 +25,7 @@ function isUser($userId, $UserPw)
     $stmt = $db->prepare("SELECT * FROM user WHERE loginId=:userId AND password=:UserPw");
     // パラメータ割り当て
     $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
-    $stmt->bindParam(':UserPw', $UserPw, PDO::PARAM_STR);
+    $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
     // クエリ実行
     $stmt->execute();
     // ユーザーが存在すれば true、存在しなければ falseを返す
@@ -44,7 +44,7 @@ function getUser($userId, $UserPw)
     $stmt = $db->prepare("SELECT * FROM user WHERE loginId=:userId AND password=:UserPw");
     // パラメータ割り当て
     $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
-    $stmt->bindParam(':UserPw', $UserPw, PDO::PARAM_STR);
+    $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
     // クエリ実行
     $stmt->execute();
     // 行があれば連想配列、無ければ fetch() がfalseを返す (FETCH_ASSOCは連想配列を明示)

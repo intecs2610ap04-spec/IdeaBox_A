@@ -16,20 +16,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     //必須項目チェック
     if ($viewName === '' || $userId === '' || $UserPw === '') {
         $err = '表示名・ユーザーID・パスワードをすべて入力してください。'; //エラーメッセージ
-    } else {
         //エラー処理
-        try {
-
-            if (addUser($viewName, $userId, $UserPw)) {
-                header('Location: index.php');
-             } else if (getUser($userId, $UserPw)){
-                $err = '登録に失敗しました。ユーザーIDとパスワードの組み合わせが既に登録されている可能性があります。'; //エラーメッセージ
-            }
-        } catch (PDOException $e) {
+     
+    }else if  (addUser($viewName, $userId, $UserPw)) {
+            header('Location: index.php');
+            exit;
+        } else if (getUser($userId, $UserPw)) {
+            $err = '登録に失敗しました。ユーザーIDとパスワードの組み合わせが既に登録されている可能性があります。'; //エラーメッセージ
+        } else {
             $err = '接続エラーが発生しました。'; //エラーメッセージ
         }
     }
-}
+
+
 
 ?>
 <html lang="en">
@@ -48,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!--登録者入力画面-->
     <form action="" method="POST">
         <div class="container">
-          <h1>利用者登録</h1>
+            <h1>利用者登録</h1>
             <label for="viewName">表示名</label>
             <input type="text" id="viewName" name="viewName" value="">
         </div>
@@ -67,7 +66,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="container">
             <input type="submit" value="登録">
-            <span class='err_msg'> <?php if ($err !== '') { echo $err; } ?></span>
+            <span class='err_msg'> <?php if ($err !== '') {
+                                        echo $err;
+                                    } ?></span>
         </div>
     </form>
 
