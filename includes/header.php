@@ -11,7 +11,7 @@ if (isset($_GET['questionId'])) {
             <span>
                 <?php
                 // echo $_SESSION['userId'];
-                // echo $_SESSION['name'];
+                echo $_SESSION['name'].' さん';
                 ?>
             </span>
         <?php else: ?>

@@ -4,6 +4,7 @@ session_start();
 
 // POST送信時
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  // addAnswer関数で回答を追加。戻り値がtrueなら質問詳細画面へ遷移
   if (addAnswer($_SESSION['userId'], $_POST['questionId'], $_POST['answer'])) {
     header('Location: detail.php?questionId='.$_POST['questionId']);
     exit();
