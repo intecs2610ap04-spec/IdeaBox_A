@@ -20,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
      
     }else if  (addUser($viewName, $userId, $UserPw)) {
             header('Location: index.php');
-            exit;
         } else if (getUser($userId, $UserPw)) {
             $err = '登録に失敗しました。ユーザーIDとパスワードの組み合わせが既に登録されている可能性があります。'; //エラーメッセージ
         } else {
