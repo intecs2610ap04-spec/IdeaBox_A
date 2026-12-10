@@ -1,12 +1,12 @@
 <?php 
-SESSION_Start(); 
+session_start(); 
 $_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']);
 include('includes/function.php');
 if (!isset($_SESSION['userId'])) {
-header('Location: index.php') ;   
+header('Location: index.php') ;
+exit();   
 }  
 $err = "";
-$message = "";
 $question = "";
 
 // 登録ボタンが押された場合
@@ -27,8 +27,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // 入力チェック成功
     else {
-        $message = "入力チェックが成功しました。";
+    if (addQuestion($_SESSION['userId'], $question)) {
+        header('Location: questions.php');
+        exit();
+    } else {
+        $err = "質問の登録に失敗しました。";
     }
+}
 }
 ?>
 
@@ -54,13 +59,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php if ($err !== ""): ?>
         <p style="color:red;">
             <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
-        </p>
-    <?php endif; ?>
-
-    <!-- 成功メッセージ -->
-    <?php if ($message !== ""): ?>
-        <p style="color:green;">
-            <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
         </p>
     <?php endif; ?>
 
