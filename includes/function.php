@@ -66,7 +66,6 @@ function addUser($viewName, $userId, $UserPw)
         $stmt->bindParam(':viewName', $viewName, PDO::PARAM_STR);
         $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
         $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
-        //パスワードを暗号化する場合「$stmt->bindValue(':UserPw',password_hash($UserPw, PASSWORD_DEFAULT),PDO::PARAM_STR;」に変更
         return $stmt->execute();
     }catch (PDOException $e){
       echo ($e->getMessage());
