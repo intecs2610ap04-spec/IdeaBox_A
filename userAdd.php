@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>アイデア倉庫-利用者登録</title>
+    <title>アイデア倉庫|利用者登録</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/userAdd_style.css">
 </head>
