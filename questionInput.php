@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>アイデア倉庫</title>
+    <title>アイデア倉庫｜質問入力</title>
 
     <!-- CSS読み込み -->
     <link rel="stylesheet" href="css/style.css">
