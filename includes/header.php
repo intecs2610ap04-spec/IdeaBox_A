@@ -1,6 +1,7 @@
 <?php
 $page = basename($_SERVER['SCRIPT_NAME']);
 if (isset($_GET['questionId'])) {
+    // 現在のURL＋questionIdを格納
     $page .= '?questionId=' . rawurlencode($_GET['questionId']);
 }
 ?>
@@ -24,6 +25,10 @@ if (isset($_GET['questionId'])) {
             </form>
         <?php endif; ?>
         <?php if (isset($_SESSION['userId'])): ?>
+            <form action="userUpdate.php">
+                <input type="hidden" name="page" value="<?= $page ?>">
+                <input type="submit" value="利用者情報変更">
+            </form>
             <form action="logout.php" method="post" onsubmit="return confirm('ログアウトしますか？');">
                 <input type="submit" name="logout" value="ログアウト">
             </form>
