@@ -72,6 +72,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
+        <form action="questions.php" method="get">
+            <input type="submit" value="戻る">
+        </form>
     </div>
 
     <?php
