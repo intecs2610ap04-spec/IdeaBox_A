@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
         $user = getUser($userId, $userPw); //ユーザー情報の取得
         $_SESSION['userId'] = $user['id']; //取得したID番号（$user['id']）を$_SESSION['userId']に代入
         $_SESSION['name'] = $user['name']; //取得した名前代入
-        if($page = $_SESSION['page']){ //上書き処理（$page = "questions.php"を上書き）page
+        if($page = $_SESSION['page']){ //上書き処理（$page = "questions.php"を上書き）
         header("Location:".$page);
         exit();
         }
