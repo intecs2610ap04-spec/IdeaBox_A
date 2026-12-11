@@ -42,17 +42,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h3><?php echo $questionInfo['name']; ?></h3>
             <p><?php echo $questionInfo['question']; ?></p>
             <p><?php echo $questionInfo['date']; ?></p>
-            <form action="answer.php" method="get">
-                <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
-                <input type="hidden" name="page" value="answer.php">
-                <input type="submit" name="answer" value="回答">
-            </form>
-            <form action="questionEdit.php" method="get">
-                <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
-                <?php if (!$answerInfo): ?>
-                    <input type="submit" name="edit" value="編集">
-                <?php endif; ?>
-            </form>
+            <div class="submit-area">
+                <form action="answer.php" method="get">
+                    <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
+                    <input type="hidden" name="page" value="answer.php">
+                    <input type="submit" name="answer" value="回答">
+                </form>
+                <form action="questionEdit.php" method="get">
+                    <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
+                    <?php if (!$answerInfo): ?>
+                        <input type="submit" name="edit" value="編集">
+                    <?php endif; ?>
+                </form>
+            </div>
         </div>
         <?php if (!empty($answerInfo)): ?>
             <div class="answers-area">
@@ -72,6 +74,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
+        <form action="questions.php" method="get">
+            <input type="submit" value="戻る">
+        </form>
     </div>
 
     <?php
