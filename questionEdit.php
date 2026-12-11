@@ -1,5 +1,12 @@
 <?php
 session_start();
+
+// 直接アクセスされた場合は質問一覧画面へ遷移
+if (!isset($_GET['questionId'])) {
+  header('Location: questions.php');
+  exit();
+}
+
 $_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']) . '?questionId=' . ($_GET["questionId"] ?? $_POST["questionId"] ?? "");
 
 include('includes/function.php');

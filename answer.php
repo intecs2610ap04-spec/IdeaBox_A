@@ -2,6 +2,12 @@
 include './includes/function.php';
 session_start();
 
+// 直接アクセスされた場合は質問一覧画面へ遷移
+if (!isset($_GET['questionId'])) {
+  header('Location: questions.php');
+  exit();
+}
+
 // POST送信時
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // addAnswer関数で回答を追加。戻り値がtrueなら質問詳細画面へ遷移
@@ -9,12 +15,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: detail.php?questionId='.$_POST['questionId']);
     exit();
   }
-}
-
-// 直接アクセスされた場合は質問一覧画面へ遷移
-if (!isset($_GET['questionId'])) {
-  header('Location: questions.php');
-  exit();
 }
 
 // 未ログイン時はページ情報をGETで持ってログイン画面へ遷移
