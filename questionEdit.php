@@ -1,7 +1,7 @@
-
 <?php
 session_start();
-$_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']).'?questionId='.$_GET["questionId"]??"";
+$_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']) . '?questionId=' . ($_GET["questionId"] ?? $_POST["questionId"] ?? "");
+
 include('includes/function.php');
 
 if (!isset($_SESSION['userId'])) {
@@ -69,25 +69,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <title>アイデア倉庫｜質問編集</title>
 
+    <!-- CSS読み込み -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/questionEdit.css">
 </head>
 
 <body>
 
+    <!-- 共通ヘッダー -->
     <?php include('includes/header.php'); ?>
 
-    <h2>質問を編集する</h2>
+    <h2 class="title">質問を編集する</h2>
 
     <!-- エラーメッセージ -->
     <?php if ($err !== ""): ?>
-        <p style="color:red;">
+        <p class="error-message">
             <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
         </p>
     <?php endif; ?>
 
     <!-- 質問編集フォーム -->
-    <form action="questionEdit.php" method="POST">
+    <form class="question-form" action="questionEdit.php" method="POST">
 
         <input
             type="hidden"
@@ -96,6 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         >
 
         <textarea
+            class="question-textarea"
             name="questionText"
             rows="8"
             cols="50"
@@ -106,12 +109,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <br><br>
 
-        <button type="submit">編集</button>
+        <button class="question-button" type="submit">
+            編集
+        </button>
 
     </form>
 
     <!-- 詳細画面に戻る -->
-    <form action="detail.php" method="GET">
+    <form class="question-form" action="detail.php" method="GET">
 
         <input
             type="hidden"
@@ -119,7 +124,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
         >
 
-        <button type="submit">戻る</button>
+        <button class="question-button back-button" type="submit">
+            戻る
+        </button>
 
     </form>
 

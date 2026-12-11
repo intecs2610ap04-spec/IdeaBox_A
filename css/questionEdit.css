@@ -1,13 +1,13 @@
 /* 質問編集画面 */
 
 /* 見出し */
-h2 {
+.title {
     text-align: center;
     margin: 40px 0 20px;
 }
 
 /* 質問入力欄 */
-textarea {
+.question-textarea {
     width: 500px;
     max-width: 90%;
     height: 180px;
@@ -19,13 +19,13 @@ textarea {
 }
 
 /* フォーム */
-form {
+.question-form {
     text-align: center;
     margin: 20px auto;
 }
 
 /* ボタン */
-button {
+.question-button {
     padding: 10px 30px;
     border: none;
     border-radius: 5px;
@@ -35,11 +35,21 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+.question-button:hover {
     background-color: #357abd;
 }
 
-/* メッセージ */
-p {
+/* 戻るボタン */
+.back-button {
+    background-color: #777;
+}
+
+.back-button:hover {
+    background-color: #555;
+}
+
+/* エラーメッセージ */
+.error-message {
+    color: red;
     text-align: center;
 }
