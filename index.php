@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ログイン画面</title>
+    <title>アイデア倉庫｜ログイン</title>
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/index.css">
 </head>
@@ -69,11 +69,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
                 <div class="form-row">
                     <label for="name">ユーザーID</label>
                     <input type="text" id="name" name="userId" class="form-control">
+                    
                 </div>
                 
                 <div class="form-row">
                     <label for="password">パスワード</label>
-                    <input type="password" id="password" name="userPw" class="form-control">
+                    <input type="password" id="password" name="userPw" class="form-control">                    
                     <div class="button-area">
                         <input type="submit" class="btn btn-primary" value="ログイン">
                     </div>
@@ -82,8 +83,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
             
             
             <!-- 新規登録ボタン -->
-            <form action="userAdd.php" method="GET">
-                <input type="submit" name="page" value="新規登録">
+            <div class="button-area">
+                <form action="userAdd.php" method="GET" >
+                    <input type="submit" name="page" value="新規登録">
+            </div>
                 <!-- <a href="userAdd.php?page=<php
                 // echo $page;
                 ?>" class="btn btn-primary"></a> -->
