@@ -1,24 +1,40 @@
+
 <?php
-SESSION_Start(); 
+session_start();
 $_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']);
 include('includes/function.php');
+
+if (!isset($_SESSION['userId'])) {
+    header('Location: index.php');
+    exit();
+}
+
 $err = "";
-$message = "";
+$questionText = "";
 
 // 質問IDを取得
 $questionId = $_POST["questionId"] ?? $_GET["questionId"] ?? "";
 
-// 質問内容を取得
-$questionText = $_POST["questionText"] ?? "";
+// 初回表示時に質問内容を取得
+if ($_SERVER["REQUEST_METHOD"] !== "POST" && $questionId !== "") {
+
+    $questionData = getQuestionById($questionId);
+
+    if ($questionData) {
+        $questionText = $questionData['question'];
+    } else {
+        $err = "質問が見つかりません。";
+    }
+}
 
 // 編集ボタンが押された場合
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // 質問内容の前後の空白を削除
-    $questionText = trim($questionText);
+    // 質問内容を取得
+    $questionText = trim($_POST["questionText"] ?? "");
 
     // 質問IDチェック
-    if ($questionId === "") {
+    if ($questionId === "" || !ctype_digit((string)$questionId)) {
         $err = "質問IDが取得できません。";
     }
 
@@ -34,7 +50,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // 入力チェック成功
     else {
-        $message = "入力チェックが成功しました。";
+
+        if (updateQuestion((int)$questionId, $questionText)) {
+
+            header('Location: detail.php?questionId=' . $questionId);
+            exit();
+
+        } else {
+            $err = "質問の編集に失敗しました。";
+        }
     }
 }
 ?>
@@ -43,16 +67,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>アイデア倉庫</title>
+    <title>アイデア倉庫｜質問編集</title>
 
-    <!-- CSS読み込み -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/questionEdit.css">
 </head>
 
 <body>
 
-    <!-- 共通ヘッダー -->
     <?php include('includes/header.php'); ?>
 
     <h2>質問を編集する</h2>
@@ -61,13 +83,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php if ($err !== ""): ?>
         <p style="color:red;">
             <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
-        </p>
-    <?php endif; ?>
-
-    <!-- 成功メッセージ -->
-    <?php if ($message !== ""): ?>
-        <p style="color:green;">
-            <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
         </p>
     <?php endif; ?>
 
