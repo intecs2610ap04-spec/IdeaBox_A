@@ -25,10 +25,12 @@ if (isset($_GET['questionId'])) {
             </form>
         <?php endif; ?>
         <?php if (isset($_SESSION['userId'])): ?>
-            <form action="userUpdate.php">
-                <input type="hidden" name="page" value="<?= $page ?>">
-                <input type="submit" value="利用者情報変更">
-            </form>
+            <?php if (basename($_SERVER['SCRIPT_NAME']) !== 'userUpdate.php'): ?>
+                <form action="userUpdate.php">
+                    <input type="hidden" name="page" value="<?= $page ?>">
+                    <input type="submit" value="利用者情報更新">
+                </form>
+            <?php endif; ?>
             <form action="logout.php" method="post" onsubmit="return confirm('ログアウトしますか？');">
                 <input type="submit" name="logout" value="ログアウト">
             </form>
