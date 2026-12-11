@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-$_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']);
+$_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']).'?questionId='.$_GET["questionId"]??"";
 include('includes/function.php');
 
 if (!isset($_SESSION['userId'])) {
