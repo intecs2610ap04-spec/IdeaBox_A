@@ -8,6 +8,11 @@
     .question-area {
         border: 1px solid black;
         padding: 16px;
+        .submit-area {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+        }
     }
 
     .answers-area {
