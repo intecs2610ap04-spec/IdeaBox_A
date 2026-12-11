@@ -39,10 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
         $err = "ユーザーIDまたはパスワードが違います。";
     }
 }
-
-
-
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -84,11 +82,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
             
             <!-- 新規登録ボタン -->
             <div class="button-area">
-                <form action="userAdd.php" method="GET" >
+                <form action="userAdd.php" method="GET" class="register-form">
                     <input type="submit" name="page" value="新規登録">
             </div>
                 <!-- <a href="userAdd.php?page=<php
-                // echo $page;
+                // echo $page; linkをsubmitに変更
                 ?>" class="btn btn-primary"></a> -->
             </form>
         </div>
