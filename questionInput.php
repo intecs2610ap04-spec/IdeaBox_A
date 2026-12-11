@@ -1,11 +1,13 @@
-<?php 
-session_start(); 
+<?php
+session_start();
 $_SESSION['page'] = basename($_SERVER['SCRIPT_NAME']);
 include('includes/function.php');
+
 if (!isset($_SESSION['userId'])) {
-header('Location: index.php') ;
-exit();   
-}  
+    header('Location: index.php');
+    exit();
+}
+
 $err = "";
 $question = "";
 
@@ -27,13 +29,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // 入力チェック成功
     else {
-    if (addQuestion($_SESSION['userId'], $question)) {
-        header('Location: questions.php');
-        exit();
-    } else {
-        $err = "質問の登録に失敗しました。";
+        if (addQuestion($_SESSION['userId'], $question)) {
+            header('Location: questions.php');
+            exit();
+        } else {
+            $err = "質問の登録に失敗しました。";
+        }
     }
-}
 }
 ?>
 
@@ -57,15 +59,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <!-- エラーメッセージ -->
     <?php if ($err !== ""): ?>
-        <p style="color:red;">
+        <p class="error-message">
             <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
         </p>
     <?php endif; ?>
 
     <!-- 質問入力フォーム -->
-    <form action="questionInput.php" method="POST">
+    <form class="question-form" action="questionInput.php" method="POST">
 
         <textarea
+            class="question-textarea"
             name="question"
             rows="8"
             cols="50"
@@ -76,14 +79,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <br><br>
 
-        <button type="submit">登録</button>
+        <button class="question-button" type="submit">
+            登録
+        </button>
 
     </form>
 
     <!-- 質問一覧に戻る -->
-    <form action="questions.php" method="GET">
-        <button type="submit">戻る</button>
+    <form class="question-form" action="questions.php" method="GET">
+        <button class="question-button back-button" type="submit">
+            戻る
+        </button>
     </form>
 
 </body>
 </html>
+
