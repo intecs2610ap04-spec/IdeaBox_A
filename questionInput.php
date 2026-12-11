@@ -53,7 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <!-- 共通ヘッダー -->
     <?php include('includes/header.php'); ?>
 
-    <h2>質問を投稿する</h2>
+    <h2 class="title">質問を投稿する</h2>
 
     <!-- エラーメッセージ -->
     <?php if ($err !== ""): ?>
