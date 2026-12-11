@@ -190,7 +190,7 @@ function getQuestionById($questionId)
   $db = Connect();
   // 質問IDに紐づく質問情報を取得する。
   try {
-    $stmt = $db->prepare("SELECT question.id, user.name, question.question, question.date FROM question 
+    $stmt = $db->prepare("SELECT question.id, question.userId, user.name, question.question, question.date FROM question 
         INNER JOIN user ON question.userId = user.id WHERE question.id = :Qid");
     $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
     $stmt->execute();

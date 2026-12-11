@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </form>
                 <form action="questionEdit.php" method="get">
                     <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
-                    <?php if (!$answerInfo): ?>
+                    <?php if (!$answerInfo && $userId === $questionInfo['userId']): ?>
                         <input type="submit" name="edit" value="編集">
                     <?php endif; ?>
                 </form>
