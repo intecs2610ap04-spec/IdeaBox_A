@@ -196,27 +196,28 @@ function addAnswer($userId, $questionid, $answer)
 }
 
 
-function updateQuestion(int $questionId, string $question): bool
+function updateQuestion($questionId, $question)
 {
     // DB接続
     $db = Connect();
 
-    // 質問内容を更新
-    $sql = "UPDATE question
-            SET question = :question
-            WHERE id = :questionId";
-
+    // 質問内容と日時を更新
     try {
-        $stmt = $db->prepare($sql);
+        $stmt = $db->prepare("UPDATE question
+                              SET question = :question, date = NOW()
+                              WHERE id = :questionId");
 
-        $stmt->bindValue(':question', $question, PDO::PARAM_STR);
-        $stmt->bindValue(':questionId', $questionId, PDO::PARAM_INT);
+        // パラメータ割り当て
+        $stmt->bindParam(':question', $question, PDO::PARAM_STR);
+        $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
 
-        return $stmt->execute();
+        // SQL実行
+        $stmt->execute();
+
+        return true;
 
     } catch (PDOException $e) {
-        echo 'DBエラー：' . $e->getMessage();
-        return false;
+        exit('エラー：' . $e->getMessage());
     }
 }
 
