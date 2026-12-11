@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>利用者登録画面</title>
+    <title>アイデア倉庫-利用者登録</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/userAdd_style.css">
 </head>
@@ -66,8 +66,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="container">
             <input type="submit" value="登録">
             <span class='err_msg'> <?php if ($err !== '') {
-                                        echo $err;
-                                    } ?></span>
+                echo $err;
+                } ?></span>
         </div>
     </form>
 
