@@ -142,15 +142,14 @@ function addQuestion(int $userId, string $question): bool
   $createdAt = date('Y-m-d H:i:s');
 
   $sql = "INSERT INTO question (userId, question, date)
-            VALUES (:userId, :question, :date)";
+            VALUES (:userId, :question, NOW())";
 
   try {
     $stmt = $db->prepare($sql);
 
     return $stmt->execute([
       ':userId' => $userId,
-      ':question' => $question,
-      ':date' => $createdAt
+      ':question' => $question
     ]);
   } catch (PDOException $e) {
     echo 'DBエラー：' . $e->getMessage();
