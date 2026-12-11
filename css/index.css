@@ -1,48 +1,50 @@
-form{
-        width: 100%;
-        max-width:600px;
-        padding: 15px;
+    form{
+        width: 40%;
+        max-width:500px;
+        /* padding: 5px; */
         margin-right: auto;
-    }
-    #name {
-        margin-bottom: -1px;
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-    }
-    #password {
-        margin-bottom: -1px;
-        border-top-right-radius: 0;
-        border-top-left-radius: 0;
     }
     .form-row{
         display:flex;
-            /* 横並びに表示 */
+            /* パスワードとログインを横並びに表示 */
         align-items:flex-stgart;
         margin-bottom:10px;
+
     }
     .form-row label{
         width:80px; 
         margin-right:20px;
+        /* 表示とボタンとの間隔 */
     }
     .form-row input.form-control{
+        /* テキストボックス */
         width:150px;
-        height:30px;
+        height:25px;
+        margin-right:20px;
+        /* ログインボタンとの間隔 */
     }
 
-    .button-area{
-        display:flex;
-        flex-direction:column;
-        margin-left:15px;
-        margin-top:0;
-    }
-    .button-area .btn{
-        width:100px;
-        height:30px;
-        margin-bottom:5px;
+    .button-area .btn
+    .register-form .btn{
+        width:70px;
+        height:35px;
     }
 
     .error-message {
         color: red;
     }
 
+    .button-area {
+        /* margin-left: 210px; */
+        /* text-align: right; */
+        margin-left:25px;
+    }
+
+    .register-form{
+        margin-left:270px;
+        margin-top:8px;
+    }
+
+
+    
     
