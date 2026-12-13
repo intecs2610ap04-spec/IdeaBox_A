@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 必須項目チェック（更新前）
     if ($userId === '' || $UserPw === '') {
-        $err = 'ユーザーID・パスワードは入力してください。';
+        $err = '現在のユーザーID・パスワードは入力してください。';
     } elseif ($viewNameN === '' && $userIdN === '' && $UserPwN === '') {
         $err = '更新する項目を１つは入力してください。';
     } else {
