@@ -33,9 +33,16 @@ INSERT INTO question(userId, question, date) VALUES
 (3, '現在、PR作成時に走るGitHub Actionsのテストワークフローに毎回12分ほどかかっており、開発体験が悪化しています。npm installのキャッシュ化は対応済みですが、他にCIの実行時間を半分程度まで短縮できる有効なアプローチがあれば教えてください。', '2026-12-07 14:45:21'),
 (4, '新規で立ち上げるReact + TypeScriptの管理画面プロジェクトにおいて、状態管理ライブラリの選定で迷っています。サーバー状態はTanStack Queryを使う予定ですが、クライアント側のグローバル状態管理はRedux Toolkit、Zustand、Jotaiのどれが現在の社内標準に近いでしょうか？', '2026-12-04 14:45:21'),
 (5, 'モノリスからマイクロサービスへの移行を進めており、API Gateway配下の各サービス間でユーザー認証情報をどう伝播させるか検討中です。GatewayでJWT検証後、内部通信用の軽量トークンに差し替える方式と、元のJWTをそのままヘッダで転送する方式、どちらのメリットが大きいでしょうか？', '2026-12-03 16:22:33');
-/* 質問ID 9～ */
+/* 質問ID 9～11 */
 INSERT INTO question(userId, question, date) VALUES
-(3, '結合テストを行うために多量なデータを必要としています。どのように作成したら効率的でしょうか？', '2026-12-09 20:00:22');
+(3, '結合テストを行うために多量なデータを必要としています。どのように作成したら効率的でしょうか？', '2026-12-09 20:00:22'),
+(3,'画面に更新メッセージ出力後、5秒待って初期画面に自動的に遷移するにはどうしたらよいですか', '2026-12-11 22:33:43'),
+(3,' <HTML側>
+<?php if (!empty($isUpdated)): ?>
+<meta http-equiv="refresh" content="5;url=logout.php">
+<?php endif; ?>　は
+どのような処理をしていますか？', '2026-12-13 21:44:03');
+
 
 /* 回答テーブル追加 */
 INSERT INTO answer(questionId, userId, answer, date) VALUES
@@ -65,3 +72,14 @@ INSERT INTO answer(questionId, userId, answer, date) VALUES
 (8, 4, 'トークンサイズの問題も考慮した方が良いです。権限情報(Claims)が増えてJWTが肥大化すると、内部のマイクロサービス通信すべてでヘッダサイズ上限に引っかかるケースがあります。最小限のユーザーIDとロールだけを詰めた内部トークンに変換する設計は後々効いてきます。', '2026-12-07 16:32:45'),
 (8, 1, '現在うちの部署で運用している基盤では、AWS API Gateway + Lambda Authorizerで検証したあと、ユーザーIDやテナントIDをカスタムヘッダ(X-User-Id等)に展開してバックエンドへ渡しています。実装コストが一番低く済みました。', '2026-12-08 17:21:18'),
 (8, 1, '回答④のカスタムヘッダ方式にする場合は、バックエンドサービスが外部から直接叩かれないよう、VPC内のSecurity GroupやmTLS(Istio等)で通信経路を厳格に制限することが必須条件になるのでご注意ください。', '2026-12-09 08:50:11');
+/* 質問ID 10の回答 */
+INSERT INTO answer(questionId, userId, answer, date) VALUES
+(10, 1, '<PHP側>
+$err = ''表示するメッセージ'';
+$isUpdated = true;
+
+<HTML側>
+<head>に以下を追加
+<?php if (!empty($isUpdated)): ?>
+        <meta http-equiv="refresh" content="5;url=logout.php">
+<?php endif; ?>', '2026-12-12 22:01:22');
