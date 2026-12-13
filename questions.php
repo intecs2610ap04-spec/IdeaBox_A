@@ -43,8 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['que
     <?php else: ?>
       <?php foreach ($questions as $question): ?>
         <div class="question">
-          <h2><?php echo $question['name'] ?></h2>
-          <h3 class="q_text"><?php echo $question['question'] ?></h3>
+          <h2><?php echo nl2br(htmlspecialchars($question['name'], ENT_QUOTES, 'UTF-8')) ?></h2>
+          <h3 class="q_text"><?php echo nl2br(htmlspecialchars($question['question'], ENT_QUOTES, 'UTF-8')) ?></h3>
           <p><?php echo $question['date'] ?></p>
 
           <div class="button">
