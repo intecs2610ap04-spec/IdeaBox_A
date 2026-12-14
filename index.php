@@ -2,7 +2,6 @@
 include 'includes/function.php';
 session_start(); //セッションスタート
 $page = "questions.php"; //初期値
-// $page = $_GET['page'] ?? $page; //
 $err = "";
 
 //$_GET['page']を受信したか確認
@@ -30,10 +29,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
     if (isUser($userId, $userPw)) { //ID,PWの登録の有無を確認
         $user = getUser($userId, $userPw); //ユーザー情報の取得
         $_SESSION['userId'] = $user['id']; //取得したID番号（$user['id']）を$_SESSION['userId']に代入
-        $_SESSION['name'] = $user['name']; //取得した名前代入
-        if($page = $_SESSION['page']){ //上書き処理（$page = "questions.php"を上書き）
-        header("Location:".$page);
-        exit();
+        $_SESSION['name'] = $user['name']; //取得した名前を代入
+        if(isset($_SESSION['page'])){      //セッションにページが存在しているかチェック（ログインは成功）
+            if($page = $_SESSION['page']){ //上書き処理（$page = "questions.php"を上書き）
+                header("Location:".$page);
+                exit();
+            }else{
+                header("Location:" . $page); //セッションにpageが存在しないとき$pageに初期値の質問一覧へ遷移
+                exit();
+            }
         }
     } else { //エラーメッセージ
         $err = "ユーザーIDまたはパスワードが違います。";
@@ -66,8 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
             <form action="index.php" method="post">
                 <div class="form-row">
                     <label for="name">ユーザーID</label>
-                    <input type="text" id="name" name="userId" class="form-control">
-                    
+                    <input type="text" id="name" name="userId" class="form-control">  
                 </div>
                 
                 <div class="form-row">
@@ -79,14 +82,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
                 </div>
             </form>
             
-            
             <!-- 新規登録ボタン -->
+             <!-- linkをsubmitに変更 -->
             <div class="button-area">
                 <form action="userAdd.php" method="GET" class="register-form">
                     <input type="submit" name="page" value="新規登録">
             </div>
                 <!-- <a href="userAdd.php?page=<php
-                // echo $page; linkをsubmitに変更
+                // echo $page; 
                 ?>" class="btn btn-primary"></a> -->
             </form>
         </div>

@@ -1,12 +1,11 @@
     form{
         width: 40%;
         max-width:600px;
-        /* padding: 5px; */
         margin-right: auto;
     }
     .form-row{
         display:flex;
-            /* パスワードとログインを横並びに表示 */
+        /* パスワードとログインを横並びに表示 */
         align-items:flex-stgart;
         margin-bottom:10px;
     }
@@ -22,20 +21,18 @@
         margin-right:20px;
         /* ログインボタンとの間隔 */
     }
-    .button-area .btn
+    .button-area .btn,
     .register-form .btn{
-        width:70px;
+        width:75px;
         height:35px;
     }
     .button-area {
-        /* margin-left: 210px; */
-        /* text-align: right; */
         margin-left:25px;
     }
-    .register-form{
+    /* .register-form{
         margin-left:270px;
         margin-top:8px;
-    }
+    } */
     .error-message {
         color: red;
     }
