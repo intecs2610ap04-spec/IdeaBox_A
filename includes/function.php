@@ -11,8 +11,8 @@ function Connect()
     //DB操作するうえでの設定　 setAttribute機能（メソッド）を実行
     $db->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
     return $db;
-  } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+  } catch (PDOException) {
+    exit('DBエラー：' . 'データベース接続に失敗しました');
   }
 }
 
@@ -30,7 +30,7 @@ function isUser($userId, $UserPw)
     // 読み込んだ内容を二次元連想配列にセット
     $users = $stmt->fetchAll();
   } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+    exit('DBエラー：' . 'ユーザー情報の登録確認に失敗しました');
   }
   // パスワードが一致すれば true、一致しなければ falseを返す
    if (count($users) === 0) {
@@ -59,8 +59,8 @@ function getUser($userId, $UserPw)
     $stmt->execute();
     // 読み込んだ内容を二次元連想配列にセット
     $users = $stmt->fetchAll();
-  } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+  } catch (PDOException) {
+    exit('DBエラー：' . 'ユーザー情報の取得に失敗しました');
   }
   // パスワードが一致すれば true、一致しなければ falseを返す
   if (count($users) === 0) {
@@ -89,8 +89,8 @@ function addUser($viewName, $userId, $UserPw)
     $stmt->bindParam(':userId', $userId, PDO::PARAM_STR);
     $stmt->bindValue(':UserPw', password_hash($UserPw, PASSWORD_DEFAULT), PDO::PARAM_STR);
     return $stmt->execute();
-  } catch (PDOException $e) {
-    echo ($e->getMessage());
+  } catch (PDOException) {
+    echo ('DBエラー：'.'ユーザー情報の追加に失敗しました');
     //登録できなかったため false を返す
     return false;
   }
@@ -110,8 +110,8 @@ function updateUser($Id, $viewNameN, $userIdN, $UserPwN)
     $stmt->bindParam(':userIdN', $userIdN, PDO::PARAM_STR);
     $stmt->bindValue(':UserPwN', password_hash($UserPwN, PASSWORD_DEFAULT), PDO::PARAM_STR);
     return $stmt->execute();
-  } catch (PDOException $e) {
-    echo ($e->getMessage());
+  } catch (PDOException) {
+    echo ('DBエラー：'.'ユーザー情報の更新に失敗しました');
     //登録できなかったため false を返す
     return false;
   }
@@ -130,16 +130,14 @@ function getQuestion()
     $stmt->execute();
     // 行があれば二次元連想配列、無ければ fetch() がfalseを返す (FETCH_ASSOCは連想配列を明示)
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
-  } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+  } catch (PDOException) {
+    exit('DBエラー：' . '質問情報の取得に失敗しました');
   }
 }
 
 function addQuestion(int $userId, string $question): bool
 {
   $db = Connect();
-
-  $createdAt = date('Y-m-d H:i:s');
 
   $sql = "INSERT INTO question (userId, question, date)
             VALUES (:userId, :question, NOW())";
@@ -151,8 +149,8 @@ function addQuestion(int $userId, string $question): bool
       ':userId' => $userId,
       ':question' => $question
     ]);
-  } catch (PDOException $e) {
-    echo 'DBエラー：' . $e->getMessage();
+  } catch (PDOException) {
+    echo ('DBエラー：' . '質問情報の登録に失敗しました');
     return false;
   }
 }
@@ -177,7 +175,8 @@ function deleteQuestion($questionId)
 
     $db->commit();    // 更新の反映（排他制御の終了）
     return true;
-  } catch (PDOException $e) {
+  } catch (PDOException) {
+    echo ('DBエラー：'.'質問情報の削除に失敗しました');
     $db->rollBack();          // 途中失敗なら全部取り消し（ロールバック処理）
     return false;
   }
@@ -196,8 +195,8 @@ function getQuestionById($questionId)
 
     // 存在すれば連想配列を返す。無ければ fetch() が false を返す
     return $stmt->fetch(PDO::FETCH_ASSOC);
-  } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+  } catch (PDOException) {
+    exit('DBエラー：' . '質問情報の取得に失敗しました');
   }
 }
 
@@ -211,14 +210,14 @@ function getAnswersByQuestionId($questionId)
   // 日付の新しい順、回答番号順を意識する
   try {
     $stmt = $db->prepare("SELECT answer.id, answer.userId, user.name, answer.answer, answer.date FROM answer 
-    INNER JOIN user ON answer.userId = user.id WHERE questionId = :Qid ORDER BY date DESC , id ASC");
+    INNER JOIN user ON answer.userId = user.id WHERE questionId = :Qid ORDER BY date DESC , answer.id ASC");
     $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
     $stmt->execute();
 
     // 存在すれば配列の中に連想配列の形で返す。無ければ false を返す
     return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: false;
-  } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+  } catch (PDOException) {
+    exit('DBエラー：' . '質問に対する回答情報の取得に失敗しました');
   }
 }
 
@@ -235,8 +234,8 @@ function addAnswer($userId, $questionid, $answer)
     $stmt->execute();
 
     return true;
-  } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+  } catch (PDOException) {
+    exit('DBエラー：' . '回答情報の登録に失敗しました');
   }
 }
 
@@ -261,8 +260,8 @@ function updateQuestion($questionId, $question)
 
         return true;
 
-    } catch (PDOException $e) {
-        exit('エラー：' . $e->getMessage());
+    } catch (PDOException) {
+        exit('DBエラー：' . '質問情報の更新に失敗しました');
     }
 }
 
@@ -281,7 +280,8 @@ function getAnswers($questionId)
 
     // 取得した回答データの連想配列（該当なし・エラー時は空配列）
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
-  } catch (PDOException $e) {
+  } catch (PDOException) {
+    echo ('DBエラー：'.'回答情報の取得に失敗しました');
     return [];
   }
 }
@@ -299,7 +299,7 @@ function deleteAnswer($answerId)
 
     // true:削除成功
     return true;
-  } catch (PDOException $e) {
-    exit('エラー：' . $e->getMessage());
+  } catch (PDOException) {
+    exit('DBエラー：' . '回答情報の削除に失敗しました');
   }
 }
