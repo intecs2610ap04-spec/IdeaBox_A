@@ -60,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <!-- エラーメッセージ -->
     <?php if ($err !== ""): ?>
         <p class="error-message">
-            <?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?>
+            <?php echo nl2br(htmlspecialchars($err, ENT_QUOTES, 'UTF-8')); ?>
         </p>
     <?php endif; ?>
 
@@ -75,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             maxlength="256"
             placeholder="質問を入力してください"
             required
-        ><?php echo htmlspecialchars($question, ENT_QUOTES, 'UTF-8'); ?></textarea>
+        ><?php echo nl2br(htmlspecialchars($question, ENT_QUOTES, 'UTF-8')); ?></textarea>
 
         <br><br>
 

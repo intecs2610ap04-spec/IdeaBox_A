@@ -3,7 +3,7 @@ include './includes/function.php';
 session_start();
 
 // 直接アクセスされた場合は質問一覧画面へ遷移
-if (!isset($_GET['questionId'])) {
+if (!isset($_GET['questionId']) && !isset($_POST['questionId'])) {
   header('Location: questions.php');
   exit();
 }
@@ -11,7 +11,7 @@ if (!isset($_GET['questionId'])) {
 // POST送信時
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // addAnswer関数で回答を追加。戻り値がtrueなら質問詳細画面へ遷移
-  if (addAnswer($_SESSION['userId'], $_POST['questionId'], $_POST['answer'])) {
+  if (addAnswer($_SESSION['userId'], $_POST['questionId'], nl2br(htmlspecialchars($_POST['answer'], ENT_QUOTES, 'UTF-8')))) {
     header('Location: detail.php?questionId='.$_POST['questionId']);
     exit();
   }
@@ -43,14 +43,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
   <div class="container answer-container">
     <h2>質問</h2>
     <div class="question-area">
-      <h3><?php echo $questionInfo['name']; ?></h3>
-      <p><?php echo $questionInfo['question']; ?></p>
-      <p><?php echo $questionInfo['date']; ?></p>
+      <h3><?= nl2br(htmlspecialchars($questionInfo['name'], ENT_QUOTES, 'UTF-8')) ?></h3>
+      <p><?= nl2br(htmlspecialchars($questionInfo['question'], ENT_QUOTES, 'UTF-8')) ?></p>
+      <p><?= nl2br(htmlspecialchars($questionInfo['date'], ENT_QUOTES, 'UTF-8')) ?></p>
     </div>
     <div class="answer-area">
       <h2>回答</h2>
       <form action="answer.php" method="post">
-        <input type="textarea" name="answer" class="answer">
+        <textarea name="answer" class="answer"></textarea>
         <input type="hidden" name="questionId" value="<?= $_GET['questionId'] ?>">
         <input type="submit" value="登録">
       </form>

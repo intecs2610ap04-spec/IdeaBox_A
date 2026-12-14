@@ -3,7 +3,7 @@ include './includes/function.php';
 session_start();
 
 // 直接アクセスされた場合は質問一覧画面へ遷移
-if (!isset($_GET['questionId'])) {
+if (!isset($_GET['questionId']) && !isset($_POST['questionId'])) {
     header('Location: questions.php');
     exit();
 }
@@ -39,17 +39,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="container detail-container">
         <h2>質問</h2>
         <div class="question-area">
-            <h3><?php echo $questionInfo['name']; ?></h3>
-            <p><?php echo $questionInfo['question']; ?></p>
-            <p><?php echo $questionInfo['date']; ?></p>
+            <h3><?= nl2br(htmlspecialchars($questionInfo['name'], ENT_QUOTES, 'UTF-8')) ?></h3>
+            <p><?= nl2br(htmlspecialchars($questionInfo['question'], ENT_QUOTES, 'UTF-8')) ?></p>
+            <p><?= $questionInfo['date'] ?></p>
             <div class="submit-area">
                 <form action="answer.php" method="get">
-                    <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
+                    <input type="hidden" name="questionId" value="<?= $questionInfo['id'] ?>">
                     <input type="hidden" name="page" value="answer.php">
                     <input type="submit" name="answer" value="回答">
                 </form>
                 <form action="questionEdit.php" method="get">
-                    <input type="hidden" name="questionId" value="<?= $questionInfo['id']; ?>">
+                    <input type="hidden" name="questionId" value="<?= $questionInfo['id'] ?>">
                     <?php if (!$answerInfo && $userId === $questionInfo['userId']): ?>
                         <input type="submit" name="edit" value="編集">
                     <?php endif; ?>
@@ -61,9 +61,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h2>回答</h2>
                 <?php foreach ($answerInfo as $index): ?>
                     <div class="answer-area">
-                        <h3><?= $index['name']; ?></h3>
-                        <p><?= $index['answer']; ?></p>
-                        <p><?= $index['date']; ?></p>
+                        <h3><?= nl2br(htmlspecialchars($index['name'], ENT_QUOTES, 'UTF-8')) ?></h3>
+                        <p><?= nl2br(htmlspecialchars($index['answer'], ENT_QUOTES, 'UTF-8')) ?></p>
+                        <p><?= $index['date'] ?></p>
                         <form action="<?= 'detail.php?questionId=' . $questionId ?>" method="post">
                             <input type="hidden" name="answerId" value="<?= $index['id'] ?>">
                             <?php if ($userId === $index['userId']): ?>

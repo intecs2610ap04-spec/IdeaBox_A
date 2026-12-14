@@ -2,7 +2,7 @@
 session_start();
 
 // 直接アクセスされた場合は質問一覧画面へ遷移
-if (!isset($_GET['questionId'])) {
+if (!isset($_GET['questionId']) && !isset($_POST['questionId'])) {
   header('Location: questions.php');
   exit();
 }
@@ -101,7 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input
             type="hidden"
             name="questionId"
-            value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
+            value="<?php echo nl2br(htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8')); ?>"
         >
 
         <textarea
@@ -112,7 +112,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             maxlength="256"
             placeholder="質問を入力してください"
             required
-        ><?php echo htmlspecialchars($questionText, ENT_QUOTES, 'UTF-8'); ?></textarea>
+        ><?php echo nl2br(htmlspecialchars($questionText, ENT_QUOTES, 'UTF-8')); ?></textarea>
 
         <br><br>
 
@@ -128,7 +128,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input
             type="hidden"
             name="questionId"
-            value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
+            value="<?php echo nl2br(htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8')); ?>"
         >
 
         <button class="question-button back-button" type="submit">
