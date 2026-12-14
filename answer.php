@@ -11,7 +11,7 @@ if (!isset($_GET['questionId']) && !isset($_POST['questionId'])) {
 // POST送信時
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // addAnswer関数で回答を追加。戻り値がtrueなら質問詳細画面へ遷移
-  if (addAnswer($_SESSION['userId'], $_POST['questionId'], nl2br(htmlspecialchars($_POST['answer'], ENT_QUOTES, 'UTF-8')))) {
+  if (addAnswer($_SESSION['userId'], $_POST['questionId'], htmlspecialchars($_POST['answer'], ENT_QUOTES, 'UTF-8'))) {
     header('Location: detail.php?questionId='.$_POST['questionId']);
     exit();
   }

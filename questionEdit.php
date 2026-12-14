@@ -58,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // 入力チェック成功
     else {
 
-        if (updateQuestion((int)$questionId, $questionText)) {
+        if (updateQuestion((int)$questionId, htmlspecialchars($questionText, ENT_QUOTES, 'UTF-8'))) {
 
             header('Location: detail.php?questionId=' . $questionId);
             exit();
@@ -101,7 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input
             type="hidden"
             name="questionId"
-            value="<?php echo nl2br(htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8')); ?>"
+            value="<?php echo htmlspecialchars($questionId, ENT_QUOTES, 'UTF-8'); ?>"
         >
 
         <textarea
@@ -112,7 +112,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             maxlength="256"
             placeholder="質問を入力してください"
             required
-        ><?php echo nl2br(htmlspecialchars($questionText, ENT_QUOTES, 'UTF-8')); ?></textarea>
+        ><?php echo htmlspecialchars($questionText, ENT_QUOTES, 'UTF-8'); ?></textarea>
 
         <br><br>
 
