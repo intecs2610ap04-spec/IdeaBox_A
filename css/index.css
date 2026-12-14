@@ -24,15 +24,15 @@
     .button-area .btn,
     .register-form .btn{
         width:75px;
-        height:35px;
+        height:32px;
     }
     .button-area {
         margin-left:25px;
     }
-    /* .register-form{
+    .register-form{
         margin-left:270px;
         margin-top:8px;
-    } */
+    }
     .error-message {
         color: red;
     }
