@@ -22,6 +22,10 @@ if (isset($_SESSION['userId'])) {
     exit();
 }
 
+
+//GETで受け取ったpassをセッションに保存する。
+
+
 //未ログインのとき　ID,PWを入力　
 //POSTリクエストが送信された場合の処理　変数定義の確認
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['userPw'])) {
@@ -31,7 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['userId'], $_POST['use
         $user = getUser($userId, $userPw); //ユーザー情報の取得
         $_SESSION['userId'] = $user['id']; //取得したID番号（$user['id']）を$_SESSION['userId']に代入
         $_SESSION['name'] = $user['name']; //取得した名前代入
-        if(isset($_SESSION['page'])){      //セッションにページが存在しているかチェック（ログインは成功）
+        if(isset($_SESSION['page'])){    
+            $_SESSION['pass'] = $_GET['pass'];
+            //セッションにページが存在しているかチェック（ログインは成功）
             if($page = $_SESSION['page']){ //上書き処理（$page = "questions.php"を上書き）
                 header("Location:".$page);
                 exit();
