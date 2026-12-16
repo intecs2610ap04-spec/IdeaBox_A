@@ -38,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>アイデア倉庫|利用者登録</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/userAdd_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -62,16 +63,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="pass-form">
                 <label for="pass">パスワード</label>
                 <input type="password" id="pass" name="pass" value="">
+                <span id="view">
+                    <!--目のアイコン-->
+                    <i class="far fa-eye-slash"></i>
+                </span>
             </div>
         </div>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script>
+            $(function() {
+                let viewicon = document.getElementById('view');
+                let inputtype = document.getElementById('pass');
+                $('#view').on('click', function() {
+                    if (inputtype.type === 'password') {
+                        inputtype.type = 'text';
+                        viewicon.innerHTML = '<i class="far fa-eye"></i>';
+
+                    } else {
+                        inputtype.type = 'password';
+                        viewicon.innerHTML = '<i class="far fa-eye-slash"></i>';
+                    }
+                });
+            });
+        </script>
 
         <div class="container">
             <input type="submit" value="登録">
             <span class='err_msg'> <?php if ($err !== '') {
-              echo $err;
-              } ?></span>
+                                        echo $err;
+                                    } ?></span>
         </div>
     </form>
+
+
 
     <!--戻る操作-->
     <form action="index.php" method="GET">
