@@ -76,6 +76,24 @@ function getUser($userId, $UserPw)
   }
 }
 
+function getUserById($Id)
+{
+  // DB接続
+  $db = Connect();
+  // IDでuserテーブルに登録されているユーザー情報を取得する。
+  try {
+    $stmt = $db->prepare("SELECT * FROM user WHERE Id=:Id");
+    // パラメータ割り当て
+    $stmt->bindParam(':Id', $Id, PDO::PARAM_INT);
+    // クエリ実行
+    $stmt->execute();
+    // 読み込んだ内容を二次元連想配列にセット
+    return $users = $stmt->fetch();
+  } catch (PDOException) {
+    exit('DBエラー：' . 'ユーザー情報の取得に失敗しました');
+  }
+}
+
 function addUser($viewName, $userId, $UserPw)
 {
   // DB接続
