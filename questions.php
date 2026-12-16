@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['que
       <?php $err = "表示できる質問は存在しません" ?>
       <p class="err_msg"><?php echo $err ?></p>
     <?php else: ?>
+      <p><?php echo '質問総数：' . count($questions) . '件' ?></p>
       <?php foreach ($questions as $question): ?>
         <div class="question">
           <h2><?php echo nl2br(htmlspecialchars($question['name'], ENT_QUOTES, 'UTF-8')) ?></h2>
@@ -60,6 +61,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'], $_POST['que
               </form>
             <?php endif; ?>
           </div>
+          <?php
+          $questionId = $question['id'];
+          $answers = getAnswersByQuestionId($questionId);
+          if ($answers != false && count($answers) > 0) {
+            echo '回答数：' . count($answers) . '件';
+          }
+          ?>
         </div>
       <?php endforeach; ?>
     <?php endif; ?>

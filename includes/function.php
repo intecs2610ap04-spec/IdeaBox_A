@@ -200,26 +200,40 @@ function getQuestionById($questionId)
   }
 }
 
-function getAnswersByQuestionId($questionId)
-{
-  // ★川波担当
-  // DB接続
-  $db = Connect();
-  // 質問IDに紐つく回答情報を取得する。
-  // 表示項目に留意する
-  // 日付の新しい順、回答番号順を意識する
-  try {
-    $stmt = $db->prepare("SELECT answer.id, answer.userId, user.name, answer.answer, answer.date FROM answer 
-    INNER JOIN user ON answer.userId = user.id WHERE questionId = :Qid ORDER BY date DESC , answer.id ASC");
-    $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
-    $stmt->execute();
+function getAnswersByQuestionId($questionId) {
+    // ★川波担当
+    // DB接続
+    $db = Connect();
+    // 質問IDに紐つく回答情報を取得する。
+    // 表示項目に留意する
+    // 日付の新しい順、回答番号順を意識する
+    try {
+        // 必要なカラムだけを取得し、テーブル名を明記する
+        $sql = "SELECT 
+                    answer.id, 
+                    answer.userId, 
+                    answer.answer, 
+                    answer.date 
+                FROM answer 
+                INNER JOIN question ON answer.questionId = question.id 
+                WHERE answer.questionId = :Qid 
+                  AND answer.deleteFlg = 0 
+                ORDER BY answer.date DESC, answer.id ASC";
 
-    // 存在すれば配列の中に連想配列の形で返す。無ければ false を返す
-    return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: false;
-  } catch (PDOException) {
-    exit('DBエラー：' . '質問に対する回答情報の取得に失敗しました');
-  }
+        $stmt = $db->prepare($sql);
+        $stmt->bindParam(':Qid', $questionId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // 存在すれば配列の中に連想配列の形で返す。無ければ false を返す
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: false;
+
+    } catch (PDOException $e) {
+        // 開発中はエラー詳細を出すと原因がすぐ分かります
+        // exit('DBエラー：' . $e->getMessage());
+        exit('DBエラー：質問に対する回答情報の取得に失敗しました');
+    }
 }
+
 
 function addAnswer($userId, $questionid, $answer)
 {
