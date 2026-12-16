@@ -13,6 +13,7 @@
         width:82px; 
         margin-right:15px;
         /* 表示とボタンとの間隔 */
+        transform: skew(-25deg);
     }
     .form-row input.form-control{
         /* テキストボックス */
@@ -20,6 +21,7 @@
         height:25px;
         margin-right:20px;
         /* ログインボタンとの間隔 */
+        transform: skew(-25deg);
     }
     .button-area .btn,
     .register-form .btn{
@@ -28,13 +30,20 @@
     }
     .button-area {
         margin-left:25px;
+        transform: skew(-25deg);
     }
     .register-form{
         margin-left:270px;
         margin-top:8px;
+        transform: skew(-1deg);
     }
     .error-message {
-        color: red;
+        color: rgb(26, 5, 249);
+        border-radius: 100vh;
+        transform: skew(-15deg);
+        background-image: -webkit-gradient(linear, left top, right top, from(#fa709a), to(#fee140));
+        background-image: -webkit-linear-gradient(left, #fa709a 0%, #fee140 100%);
+        background-image: linear-gradient(to right, #fa709a 0%, #fee140 100%);
     }
 
 
